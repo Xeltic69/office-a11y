@@ -18,6 +18,7 @@ import {
   coreTitle,
   genericTitleReason,
   isOn,
+  isLanguageChange,
   langStatus,
   linkTextIssue,
   normalizeLinkText,
@@ -402,6 +403,28 @@ const documentLanguage: PptxRule = (ctx, emit) => {
         { severity: 'warning' },
       ),
     );
+  }
+};
+
+const languageOfParts: PptxRule = (ctx, emit) => {
+  const defaults = child(ctx.pkg.xml(ctx.info.mainPart), 'defaultTextStyle');
+  const baseline = child(child(defaults, 'defPPr'), 'defRPr')?.attrs['lang'];
+  if (!baseline || langStatus(baseline) !== 'ok') return;
+  for (const slide of ctx.slides) {
+    for (const run of findAll(slide.root, 'r', { skipSubtree: SKIP_FALLBACK })) {
+      const tag = child(run, 'rPr')?.attrs['lang'];
+      if (!isLanguageChange(tag, baseline)) continue;
+      const excerpt = child(run, 't')?.text.trim();
+      if (!excerpt) continue;
+      emit(
+        makeFinding(
+          'language-of-parts',
+          `This run is marked ${tag.trim()} and the presentation default is ${baseline.trim()}. Check that the tag matches the text.`,
+          slideLoc(slide, 'text run'),
+          { excerpt },
+        ),
+      );
+    }
   }
 };
 
@@ -960,6 +983,7 @@ const contrastRule: PptxRule = (ctx, emit) => {
 const RULE_RUNNERS: PptxRule[] = [
   documentTitle,
   documentLanguage,
+  languageOfParts,
   slideTitles,
   imageRules,
   mediaRule,

@@ -20,6 +20,7 @@ export interface Vector {
   /** External hyperlink targets by relationship id (main document, or per slide for PPTX). */
   hyperlinks?: Record<string, string>;
   slideHyperlinks?: Array<Record<string, string>>;
+  presentationLanguage?: string;
   /** XLSX: worksheets in workbook order; `content` is the inner XML of x:worksheet. */
   sheets?: Array<{
     name: string;
@@ -158,7 +159,9 @@ export function buildPptx(v: Vector): Uint8Array {
     'ppt/presentation.xml',
     `${XML}<p:presentation ${PPTX_NS}><p:sldMasterIdLst><p:sldMasterId id="2147483648" r:id="rIdM"/></p:sldMasterIdLst><p:sldIdLst>${slides
       .map((_, i) => `<p:sldId id="${256 + i}" r:id="rIdS${i + 1}"/>`)
-      .join('')}</p:sldIdLst><p:sldSz cx="9144000" cy="6858000"/></p:presentation>`,
+      .join(
+        '',
+      )}</p:sldIdLst><p:sldSz cx="9144000" cy="6858000"/>${v.presentationLanguage ? `<p:defaultTextStyle><a:defPPr><a:defRPr lang="${v.presentationLanguage}"/></a:defPPr></p:defaultTextStyle>` : ''}</p:presentation>`,
   );
   parts.set(
     'ppt/_rels/presentation.xml.rels',

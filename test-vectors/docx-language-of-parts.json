@@ -1,0 +1,16 @@
+{
+  "description": "Report a French run against the document default and ignore case-only differences and empty runs.",
+  "format": "docx",
+  "body": "<w:p><w:r><w:rPr><w:lang w:val=\"EN-us\"/></w:rPr><w:t>Same language</w:t></w:r><w:r><w:rPr><w:lang w:val=\"fr-FR\"/></w:rPr><w:t>Bonjour tout le monde</w:t></w:r><w:r><w:rPr><w:lang w:val=\"fr-FR\"/></w:rPr><w:t/></w:r></w:p>",
+  "expect": {
+    "counts": {
+      "language-of-parts": 1
+    },
+    "severity": {
+      "language-of-parts": "review"
+    },
+    "messageContains": {
+      "language-of-parts": "fr-FR"
+    }
+  }
+}
