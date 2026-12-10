@@ -1,0 +1,22 @@
+{
+  "description": "Workbook title is the Excel default \"Book1\".",
+  "format": "xlsx",
+  "title": "Book1",
+  "sheets": [
+    {
+      "name": "Data",
+      "content": "<sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row></sheetData>"
+    }
+  ],
+  "sharedStrings": [
+    "x"
+  ],
+  "expect": {
+    "counts": {
+      "document-title": 1
+    },
+    "severity": {
+      "document-title": "warning"
+    }
+  }
+}

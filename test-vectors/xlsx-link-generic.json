@@ -1,0 +1,29 @@
+{
+  "description": "Hyperlink on a cell whose shared string is \"click here\".",
+  "format": "xlsx",
+  "sharedStrings": [
+    "click here"
+  ],
+  "sheets": [
+    {
+      "name": "Links",
+      "content": "<sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row></sheetData><hyperlinks><hyperlink ref=\"A1\" r:id=\"rIdH\"/></hyperlinks>",
+      "rels": [
+        {
+          "id": "rIdH",
+          "type": "hyperlink",
+          "target": "https://example.org/a",
+          "external": true
+        }
+      ]
+    }
+  ],
+  "expect": {
+    "counts": {
+      "link-text": 1
+    },
+    "severity": {
+      "link-text": "warning"
+    }
+  }
+}

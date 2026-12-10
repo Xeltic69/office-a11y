@@ -1,0 +1,22 @@
+{
+  "description": "Negative numbers in format \"#,##0.00;[Red]#,##0.00\" are shown only in red (WCAG 1.4.1); a format with a minus sign is fine.",
+  "format": "xlsx",
+  "styles": "<numFmts count=\"2\"><numFmt numFmtId=\"164\" formatCode=\"#,##0.00;[Red]#,##0.00\"/><numFmt numFmtId=\"165\" formatCode=\"#,##0.00;[Red]\\-#,##0.00\"/></numFmts><fonts count=\"1\"><font><sz val=\"11\"/></font></fonts><fills count=\"2\"><fill><patternFill patternType=\"none\"/></fill><fill><patternFill patternType=\"gray125\"/></fill></fills><borders count=\"1\"><border/></borders><cellXfs count=\"3\"><xf numFmtId=\"0\" fontId=\"0\" fillId=\"0\" borderId=\"0\"/><xf numFmtId=\"164\" fontId=\"0\" fillId=\"0\" borderId=\"0\"/><xf numFmtId=\"165\" fontId=\"0\" fillId=\"0\" borderId=\"0\"/></cellXfs>",
+  "sheets": [
+    {
+      "name": "Budget",
+      "content": "<sheetData><row r=\"1\"><c r=\"A1\" s=\"1\"><v>-5</v></c><c r=\"B1\" s=\"1\"><v>-7.5</v></c><c r=\"C1\" s=\"1\"><v>3</v></c><c r=\"D1\" s=\"2\"><v>-5</v></c></row></sheetData>"
+    }
+  ],
+  "expect": {
+    "counts": {
+      "color-negative-numbers": 1
+    },
+    "severity": {
+      "color-negative-numbers": "error"
+    },
+    "messageContains": {
+      "color-negative-numbers": "2 negative numbers"
+    }
+  }
+}

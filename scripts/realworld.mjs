@@ -1,4 +1,4 @@
-// Runs the built checker over a directory of real DOCX/PPTX files and prints aggregate numbers.
+// Runs the built checker over a directory of real DOCX/PPTX/XLSX files and prints aggregate numbers.
 // Usage: node scripts/realworld.mjs <dir> [--json]
 import { readdirSync, readFileSync, statSync } from 'node:fs';
 import { join } from 'node:path';
@@ -14,7 +14,7 @@ const files = [];
   for (const e of readdirSync(d).sort()) {
     const p = join(d, e);
     if (statSync(p).isDirectory()) walk(p);
-    else if (/\.(docx|pptx)$/i.test(e) && !e.startsWith('~$')) files.push(p);
+    else if (/\.(docx|pptx|xlsx|xlsm)$/i.test(e) && !e.startsWith('~$')) files.push(p);
   }
 })(root);
 
@@ -23,6 +23,7 @@ const unsupported = new Map();
 const perFormat = {
   docx: { files: 0, withError: 0, clean: 0 },
   pptx: { files: 0, withError: 0, clean: 0 },
+  xlsx: { files: 0, withError: 0, clean: 0 },
 };
 let analysed = 0;
 let totalFindings = 0;

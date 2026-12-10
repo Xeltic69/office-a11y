@@ -1,13 +1,15 @@
 /** Severity of a finding. "review" means a human must judge; it is never a proven failure. */
 export type Severity = 'error' | 'warning' | 'review';
 
-export type OfficeFormat = 'docx' | 'pptx';
+export type OfficeFormat = 'docx' | 'pptx' | 'xlsx';
 
 export interface Location {
-  /** Package part the finding refers to, e.g. "word/document.xml" or "ppt/slides/slide3.xml". */
+  /** Package part the finding refers to, e.g. "word/document.xml", "ppt/slides/slide3.xml" or "xl/worksheets/sheet1.xml". */
   part: string;
   /** 1-based slide number (PPTX only). */
   slide?: number;
+  /** Worksheet or chart sheet name (XLSX only). */
+  sheet?: string;
   /** Human readable position, e.g. `paragraph 12` or `shape "Picture 4"`. */
   description?: string;
 }

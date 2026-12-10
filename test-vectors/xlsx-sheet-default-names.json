@@ -1,0 +1,34 @@
+{
+  "description": "Visible sheets \"Sheet1\" and \"Tabelle2\" keep default names; a hidden \"Sheet3\" is not reported.",
+  "format": "xlsx",
+  "sharedStrings": [
+    "x"
+  ],
+  "sheets": [
+    {
+      "name": "Sheet1",
+      "content": "<sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row></sheetData>"
+    },
+    {
+      "name": "Tabelle2",
+      "content": "<sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row></sheetData>"
+    },
+    {
+      "name": "Sheet3",
+      "content": "<sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row></sheetData>",
+      "state": "hidden"
+    },
+    {
+      "name": "Sheet 4 notes",
+      "content": "<sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row></sheetData>"
+    }
+  ],
+  "expect": {
+    "counts": {
+      "sheet-name": 2
+    },
+    "messageContains": {
+      "sheet-name": "\"Sheet1\""
+    }
+  }
+}

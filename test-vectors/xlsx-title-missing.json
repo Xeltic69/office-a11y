@@ -1,0 +1,22 @@
+{
+  "description": "Workbook without a title in docProps/core.xml (WCAG 2.4.2).",
+  "format": "xlsx",
+  "title": null,
+  "sheets": [
+    {
+      "name": "Data",
+      "content": "<sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row></sheetData>"
+    }
+  ],
+  "sharedStrings": [
+    "x"
+  ],
+  "expect": {
+    "counts": {
+      "document-title": 1
+    },
+    "severity": {
+      "document-title": "error"
+    }
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "description": "Alternative text repeats the default object name.",
+  "format": "xlsx",
+  "sharedStrings": [
+    "x"
+  ],
+  "sheets": [
+    {
+      "name": "Data",
+      "content": "<sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row></sheetData><drawing r:id=\"rIdD\"/>",
+      "rels": [
+        {
+          "id": "rIdD",
+          "type": "drawing",
+          "target": "../drawings/drawing1.xml"
+        }
+      ]
+    }
+  ],
+  "parts": {
+    "xl/drawings/drawing1.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<xdr:wsDr xmlns:xdr=\"http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:c=\"http://schemas.openxmlformats.org/drawingml/2006/chart\" xmlns:adec=\"http://schemas.microsoft.com/office/drawing/2017/decorative\"><xdr:twoCellAnchor><xdr:from><xdr:col>1</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>1</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:to><xdr:col>4</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>8</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to><xdr:pic><xdr:nvPicPr><xdr:cNvPr id=\"2\" name=\"Picture 1\" descr=\"Picture 1\"></xdr:cNvPr><xdr:cNvPicPr/></xdr:nvPicPr><xdr:blipFill><a:blip r:embed=\"rIdImg\"/></xdr:blipFill><xdr:spPr/></xdr:pic><xdr:clientData/></xdr:twoCellAnchor></xdr:wsDr>"
+  },
+  "expect": {
+    "counts": {
+      "image-alt-quality": 1
+    }
+  }
+}

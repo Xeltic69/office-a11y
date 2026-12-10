@@ -1,0 +1,21 @@
+{
+  "description": "Worksheet with two merged ranges: one finding per sheet.",
+  "format": "xlsx",
+  "sharedStrings": [
+    "x"
+  ],
+  "sheets": [
+    {
+      "name": "Data",
+      "content": "<sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row></sheetData><mergeCells count=\"2\"><mergeCell ref=\"A1:C1\"/><mergeCell ref=\"A5:A7\"/></mergeCells>"
+    }
+  ],
+  "expect": {
+    "counts": {
+      "table-merged-cells": 1
+    },
+    "messageContains": {
+      "table-merged-cells": "A1:C1"
+    }
+  }
+}

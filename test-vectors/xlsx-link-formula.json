@@ -1,0 +1,16 @@
+{
+  "description": "HYPERLINK() worksheet function whose cached text is \"here\".",
+  "format": "xlsx",
+  "sharedStrings": [],
+  "sheets": [
+    {
+      "name": "Links",
+      "content": "<sheetData><row r=\"1\"><c r=\"A1\" t=\"str\"><f>HYPERLINK(\"https://example.org/a\",\"here\")</f><v>here</v></c><c r=\"B1\" t=\"str\"><f>HYPERLINK(\"https://example.org/b\",\"Price list 2025\")</f><v>Price list 2025</v></c></row></sheetData>"
+    }
+  ],
+  "expect": {
+    "counts": {
+      "link-text": 1
+    }
+  }
+}

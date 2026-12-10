@@ -75,6 +75,7 @@ export function toSarif(reports: Report[], toolVersion: string): SarifLog {
           en301549: f.en301549,
           severity: f.severity,
           ...(f.location.slide !== undefined ? { slide: f.location.slide } : {}),
+          ...(f.location.sheet !== undefined ? { sheet: f.location.sheet } : {}),
           ...(f.excerpt ? { excerpt: f.excerpt } : {}),
         },
       };

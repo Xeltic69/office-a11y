@@ -6,7 +6,18 @@ import { toSarif } from './sarif.js';
 import { OfficeA11yError, type Report, type Severity } from './types.js';
 import { VERSION } from './index.js';
 
-const EXTENSIONS = ['.docx', '.docm', '.dotx', '.pptx', '.pptm', '.ppsx', '.potx'];
+const EXTENSIONS = [
+  '.docx',
+  '.docm',
+  '.dotx',
+  '.pptx',
+  '.pptm',
+  '.ppsx',
+  '.potx',
+  '.xlsx',
+  '.xlsm',
+  '.xltx',
+];
 
 export interface CliIo {
   out: (s: string) => void;
@@ -25,7 +36,7 @@ const defaultIo: CliIo = {
 };
 
 export const HELP = `office-a11y ${VERSION}
-Accessibility checker for DOCX and PPTX files (WCAG 2.2, EN 301 549 clause 10).
+Accessibility checker for DOCX, PPTX and XLSX files (WCAG 2.2, EN 301 549 clause 10).
 
 Usage:
   office-a11y [options] <file-or-directory>...
@@ -213,7 +224,7 @@ export async function main(argv: string[], io: CliIo = defaultIo): Promise<numbe
     return 2;
   }
   if (files.length === 0) {
-    io.err('office-a11y: no .docx or .pptx files found.\n');
+    io.err('office-a11y: no .docx, .pptx or .xlsx files found.\n');
     return 2;
   }
 

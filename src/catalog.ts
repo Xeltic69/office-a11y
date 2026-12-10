@@ -7,6 +7,7 @@ const WCAG_UNDERSTANDING: Record<string, string> = {
   '1.2.3': 'audio-description-or-media-alternative-prerecorded',
   '1.3.1': 'info-and-relationships',
   '1.3.2': 'meaningful-sequence',
+  '1.4.1': 'use-of-color',
   '1.4.3': 'contrast-minimum',
   '2.2.1': 'timing-adjustable',
   '2.4.2': 'page-titled',
@@ -28,6 +29,8 @@ export function enClause(sc: string): string {
 }
 
 const BOTH: OfficeFormat[] = ['docx', 'pptx'];
+const ALL: OfficeFormat[] = ['docx', 'pptx', 'xlsx'];
+const XLSX: OfficeFormat[] = ['xlsx'];
 const DOCX: OfficeFormat[] = ['docx'];
 const PPTX: OfficeFormat[] = ['pptx'];
 
@@ -55,7 +58,7 @@ export const RULES: readonly RuleInfo[] = [
   rule(
     'document-title',
     'error',
-    BOTH,
+    ALL,
     ['2.4.2'],
     'Document has a descriptive title',
     'The core property "title" (docProps/core.xml) is missing, empty or a generic placeholder such as "Document1".',
@@ -71,7 +74,7 @@ export const RULES: readonly RuleInfo[] = [
   rule(
     'image-alt-missing',
     'error',
-    BOTH,
+    ALL,
     ['1.1.1'],
     'Images and charts have alternative text',
     'A picture, chart, diagram or embedded object has no description and is not marked as decorative.',
@@ -79,7 +82,7 @@ export const RULES: readonly RuleInfo[] = [
   rule(
     'image-alt-quality',
     'warning',
-    BOTH,
+    ALL,
     ['1.1.1'],
     'Alternative text is meaningful',
     'The alternative text looks like a file name, the default object name, a bare word such as "image", or auto-generated text that was never reviewed.',
@@ -119,15 +122,15 @@ export const RULES: readonly RuleInfo[] = [
   rule(
     'table-header',
     'error',
-    BOTH,
+    ALL,
     ['1.3.1'],
     'Data tables have a header row',
-    'A table with at least two rows does not mark its first row as a header row (DOCX: w:tblHeader, PPTX: tblPr firstRow).',
+    'A table with at least two rows does not mark its first row as a header row (DOCX: w:tblHeader, PPTX: tblPr firstRow); an Excel table has no header row or only generated column names.',
   ),
   rule(
     'table-merged-cells',
     'warning',
-    BOTH,
+    ALL,
     ['1.3.1'],
     'Tables avoid merged or split cells',
     'Merged cells make table navigation with assistive technology harder.',
@@ -135,7 +138,7 @@ export const RULES: readonly RuleInfo[] = [
   rule(
     'link-text',
     'warning',
-    BOTH,
+    ALL,
     ['2.4.4'],
     'Link text describes the target',
     'A hyperlink has no text, a non-descriptive text such as "click here", or only a raw URL.',
@@ -143,7 +146,7 @@ export const RULES: readonly RuleInfo[] = [
   rule(
     'link-text-duplicate',
     'warning',
-    BOTH,
+    ALL,
     ['2.4.4'],
     'Identical link text points to one target',
     'Two links share the same text but point to different destinations.',
@@ -151,7 +154,7 @@ export const RULES: readonly RuleInfo[] = [
   rule(
     'color-contrast',
     'error',
-    BOTH,
+    ALL,
     ['1.4.3'],
     'Text has sufficient contrast',
     'Explicit text and background colours give less than 4.5:1 (3:1 for large text). Only explicit solid colours are evaluated.',
@@ -219,6 +222,22 @@ export const RULES: readonly RuleInfo[] = [
     ['2.2.1'],
     'Slides do not advance on a timer',
     'A slide transition advances automatically after a time (p:transition advTm), which can be too fast to read.',
+  ),
+  rule(
+    'sheet-name',
+    'warning',
+    XLSX,
+    ['2.4.6'],
+    'Sheet tabs have descriptive names',
+    'A visible worksheet or chart sheet keeps a default name such as "Sheet1"; descriptive tab names help users navigate the workbook.',
+  ),
+  rule(
+    'color-negative-numbers',
+    'error',
+    XLSX,
+    ['1.4.1'],
+    'Negative numbers are not shown by colour alone',
+    'A number format shows negative values only in red, without a minus sign or parentheses, and at least one cell holds a negative value.',
   ),
 ];
 

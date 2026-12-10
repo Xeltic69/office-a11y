@@ -1,0 +1,40 @@
+{
+  "description": "Workbook with a title, named sheet, table with header row, described picture and a descriptive link.",
+  "format": "xlsx",
+  "sharedStrings": [
+    "Region",
+    "Sales",
+    "Annual sales report 2025"
+  ],
+  "sheets": [
+    {
+      "name": "Sales 2025",
+      "content": "<sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c><c r=\"B1\" t=\"s\"><v>1</v></c></row><row r=\"2\"><c r=\"A2\" t=\"inlineStr\"><is><t>North</t></is></c><c r=\"B2\"><v>-12</v></c></row><row r=\"3\"><c r=\"A3\" t=\"s\"><v>2</v></c></row></sheetData><hyperlinks><hyperlink ref=\"A3\" r:id=\"rIdH\"/></hyperlinks><drawing r:id=\"rIdD\"/><tableParts count=\"1\"><tablePart r:id=\"rIdT\"/></tableParts>",
+      "rels": [
+        {
+          "id": "rIdH",
+          "type": "hyperlink",
+          "target": "https://example.org/report",
+          "external": true
+        },
+        {
+          "id": "rIdD",
+          "type": "drawing",
+          "target": "../drawings/drawing1.xml"
+        },
+        {
+          "id": "rIdT",
+          "type": "table",
+          "target": "../tables/table1.xml"
+        }
+      ]
+    }
+  ],
+  "parts": {
+    "xl/drawings/drawing1.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<xdr:wsDr xmlns:xdr=\"http://schemas.openxmlformats.org/drawingml/2006/spreadsheetDrawing\" xmlns:a=\"http://schemas.openxmlformats.org/drawingml/2006/main\" xmlns:r=\"http://schemas.openxmlformats.org/officeDocument/2006/relationships\" xmlns:c=\"http://schemas.openxmlformats.org/drawingml/2006/chart\" xmlns:adec=\"http://schemas.microsoft.com/office/drawing/2017/decorative\"><xdr:twoCellAnchor><xdr:from><xdr:col>1</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>1</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:from><xdr:to><xdr:col>4</xdr:col><xdr:colOff>0</xdr:colOff><xdr:row>8</xdr:row><xdr:rowOff>0</xdr:rowOff></xdr:to><xdr:pic><xdr:nvPicPr><xdr:cNvPr id=\"2\" name=\"Picture 1\" descr=\"Bar chart: sales grew 12 percent in the north region\"></xdr:cNvPr><xdr:cNvPicPr/></xdr:nvPicPr><xdr:blipFill><a:blip r:embed=\"rIdImg\"/></xdr:blipFill><xdr:spPr/></xdr:pic><xdr:clientData/></xdr:twoCellAnchor></xdr:wsDr>",
+    "xl/tables/table1.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<table xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" id=\"1\" name=\"Table1\" displayName=\"Table1\" ref=\"A1:B3\" ><tableColumns count=\"2\"><tableColumn id=\"1\" name=\"Region\"/><tableColumn id=\"2\" name=\"Sales\"/></tableColumns></table>"
+  },
+  "expect": {
+    "counts": {}
+  }
+}

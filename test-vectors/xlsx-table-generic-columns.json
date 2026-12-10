@@ -1,0 +1,31 @@
+{
+  "description": "Excel table whose header row holds only generated names Column1, Column2.",
+  "format": "xlsx",
+  "sharedStrings": [
+    "x"
+  ],
+  "sheets": [
+    {
+      "name": "Data",
+      "content": "<sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row></sheetData><tableParts count=\"1\"><tablePart r:id=\"rIdT\"/></tableParts>",
+      "rels": [
+        {
+          "id": "rIdT",
+          "type": "table",
+          "target": "../tables/table1.xml"
+        }
+      ]
+    }
+  ],
+  "parts": {
+    "xl/tables/table1.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?>\n<table xmlns=\"http://schemas.openxmlformats.org/spreadsheetml/2006/main\" id=\"1\" name=\"Table1\" displayName=\"Table1\" ref=\"A1:B3\" ><tableColumns count=\"2\"><tableColumn id=\"1\" name=\"Column1\"/><tableColumn id=\"2\" name=\"Column2\"/></tableColumns></table>"
+  },
+  "expect": {
+    "counts": {
+      "table-header": 1
+    },
+    "severity": {
+      "table-header": "warning"
+    }
+  }
+}

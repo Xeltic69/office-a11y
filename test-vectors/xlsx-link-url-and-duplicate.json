@@ -1,0 +1,37 @@
+{
+  "description": "A raw URL link text (review) and two \"Annual report\" links to different targets.",
+  "format": "xlsx",
+  "sharedStrings": [
+    "https://example.org/raw",
+    "Annual report"
+  ],
+  "sheets": [
+    {
+      "name": "Links",
+      "content": "<sheetData><row r=\"1\"><c r=\"A1\" t=\"s\"><v>0</v></c></row><row r=\"2\"><c r=\"A2\" t=\"s\"><v>1</v></c></row><row r=\"3\"><c r=\"A3\" t=\"s\"><v>1</v></c></row></sheetData><hyperlinks><hyperlink ref=\"A1\" r:id=\"rId1\"/><hyperlink ref=\"A2\" r:id=\"rId2\"/><hyperlink ref=\"A3\" location=\"'Archive'!A1\"/></hyperlinks>",
+      "rels": [
+        {
+          "id": "rId1",
+          "type": "hyperlink",
+          "target": "https://example.org/raw",
+          "external": true
+        },
+        {
+          "id": "rId2",
+          "type": "hyperlink",
+          "target": "https://example.org/2025",
+          "external": true
+        }
+      ]
+    }
+  ],
+  "expect": {
+    "counts": {
+      "link-text": 1,
+      "link-text-duplicate": 1
+    },
+    "severity": {
+      "link-text": "review"
+    }
+  }
+}

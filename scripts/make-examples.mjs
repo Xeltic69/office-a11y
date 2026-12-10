@@ -1,7 +1,7 @@
 // Regenerates the sample files in examples/ (needs Node >= 22.18 or 24 for native TypeScript
 // type stripping, because it re-uses the test package builder). The generated files are committed.
 // Usage: npm run build && node scripts/make-examples.mjs
-import { mkdirSync, writeFileSync } from 'node:fs';
+import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { buildVector } from '../test/build.ts';
 import { checkOffice, toSarif, VERSION } from '../dist/index.js';
 
@@ -96,13 +96,52 @@ const decks = {
   },
 };
 
-for (const [name, v] of Object.entries({ ...docs, ...decks })) {
+// Workbooks: the good one is the clean golden vector; the bad one has no title, a default sheet
+// name, red-only negative numbers, merged cells, low-contrast text and a picture without alt text.
+const good = JSON.parse(
+  readFileSync(new URL('../test-vectors/xlsx-clean.json', import.meta.url), 'utf8'),
+);
+const badSheet = good.sheets[0];
+const books = {
+  'budget-good.xlsx': good,
+  'budget-bad.xlsx': {
+    ...good,
+    title: null,
+    styles:
+      '<numFmts count="1"><numFmt numFmtId="164" formatCode="#,##0;[Red]#,##0"/></numFmts>' +
+      '<fonts count="2"><font><sz val="11"/></font><font><sz val="11"/><color rgb="FFAAAAAA"/></font></fonts>' +
+      '<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>' +
+      '<borders count="1"><border/></borders>' +
+      '<cellXfs count="3"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/><xf numFmtId="164" fontId="0" fillId="0" borderId="0"/><xf numFmtId="0" fontId="1" fillId="0" borderId="0"/></cellXfs>',
+    sheets: [
+      {
+        ...badSheet,
+        name: 'Sheet1',
+        content: badSheet.content
+          .replace('<c r="B2"><v>-12</v></c>', '<c r="B2" s="1"><v>-12</v></c>')
+          .replace('<c r="A2" t="inlineStr">', '<c r="A2" s="2" t="inlineStr">')
+          .replace(
+            '<hyperlinks>',
+            '<mergeCells count="1"><mergeCell ref="A3:B3"/></mergeCells><hyperlinks>',
+          ),
+      },
+    ],
+    parts: {
+      ...good.parts,
+      'xl/drawings/drawing1.xml': good.parts['xl/drawings/drawing1.xml'].replace(
+        / descr="[^"]*"/,
+        '',
+      ),
+    },
+  },
+};
+
+for (const [name, v] of Object.entries({ ...docs, ...decks, ...books })) {
   writeFileSync(new URL(name, dir), buildVector(v));
 }
 
 // Sample outputs for the README.
 const bad = new URL('report-bad.docx', dir);
-const { readFileSync } = await import('node:fs');
 const report = checkOffice(new Uint8Array(readFileSync(bad)), {
   fileName: 'examples/report-bad.docx',
 });

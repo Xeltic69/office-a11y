@@ -2,6 +2,7 @@ import { RULES } from './catalog.js';
 import { detectFormat, openPackage } from './package.js';
 import { runDocxRules } from './rules/docx.js';
 import { runPptxRules } from './rules/pptx.js';
+import { runXlsxRules } from './rules/xlsx.js';
 import type { CheckOptions, Finding, Report, RuleInfo, Severity, Summary } from './types.js';
 import { OfficeA11yError } from './types.js';
 
@@ -19,7 +20,7 @@ export function summarize(findings: Finding[]): Summary {
 }
 
 /**
- * Check a DOCX or PPTX file given as bytes. Works in Node and in the browser.
+ * Check a DOCX, PPTX or XLSX file given as bytes. Works in Node and in the browser.
  * Throws OfficeA11yError when the input is not a supported, unencrypted Office Open XML file.
  */
 export function checkOffice(input: Uint8Array | ArrayBuffer, options: CheckOptions = {}): Report {
@@ -35,8 +36,9 @@ export function checkOffice(input: Uint8Array | ArrayBuffer, options: CheckOptio
   const info = detectFormat(pkg);
   let result: { findings: Finding[]; stats: Record<string, number> };
   try {
-    result =
-      info.format === 'docx' ? runDocxRules(pkg, info, enabled) : runPptxRules(pkg, info, enabled);
+    const run =
+      info.format === 'docx' ? runDocxRules : info.format === 'pptx' ? runPptxRules : runXlsxRules;
+    result = run(pkg, info, enabled);
   } catch (e) {
     if (e instanceof OfficeA11yError) throw e;
     throw new OfficeA11yError(

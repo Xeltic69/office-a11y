@@ -1,12 +1,12 @@
 /**
- * Builds minimal DOCX/PPTX packages from the JSON test vectors in test-vectors/.
+ * Builds minimal DOCX/PPTX/XLSX packages from the JSON test vectors in test-vectors/.
  * The vector format is documented in test-vectors/README.md so that ports can reuse the data.
  */
 import { strToU8, zipSync } from 'fflate';
 
 export interface Vector {
   description: string;
-  format: 'docx' | 'pptx';
+  format: 'docx' | 'pptx' | 'xlsx';
   /** DOCX: inner XML of w:body. */
   body?: string;
   /** PPTX: shape XML placed inside p:spTree, one string per slide. */
@@ -20,6 +20,20 @@ export interface Vector {
   /** External hyperlink targets by relationship id (main document, or per slide for PPTX). */
   hyperlinks?: Record<string, string>;
   slideHyperlinks?: Array<Record<string, string>>;
+  /** XLSX: worksheets in workbook order; `content` is the inner XML of x:worksheet. */
+  sheets?: Array<{
+    name: string;
+    content: string;
+    state?: string;
+    /** "chartsheet" builds a chart sheet (content = inner XML of x:chartsheet). */
+    kind?: 'worksheet' | 'chartsheet';
+    /** Relationships of the sheet part; `type` is the last segment, e.g. "hyperlink". */
+    rels?: Array<{ id: string; type: string; target: string; external?: boolean }>;
+  }>;
+  /** XLSX: shared string table, one entry per si element (inner XML or plain text). */
+  sharedStrings?: string[];
+  /** XLSX: inner XML of x:styleSheet replacing the default styles. */
+  styles?: string;
   expect: {
     /** Exact number of findings per rule id. Rules not listed must have zero findings. */
     counts: Record<string, number>;
@@ -191,6 +205,81 @@ export function buildPptx(v: Vector): Uint8Array {
   return finish(parts, v);
 }
 
+const NS_X = 'http://schemas.openxmlformats.org/spreadsheetml/2006/main';
+const XLSX_NS = `xmlns="${NS_X}" xmlns:r="${NS_R}" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"`;
+const DEFAULT_XLSX_STYLES =
+  '<fonts count="1"><font><sz val="11"/><name val="Calibri"/></font></fonts>' +
+  '<fills count="2"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill></fills>' +
+  '<borders count="1"><border/></borders><cellXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellXfs>';
+
+export function buildXlsx(v: Vector): Uint8Array {
+  const sheets = v.sheets ?? [];
+  const parts = new Map<string, string>();
+  parts.set(
+    '[Content_Types].xml',
+    XML +
+      `<Types xmlns="${CT_NS}"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/>` +
+      '<Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/>' +
+      '<Override PartName="/docProps/core.xml" ContentType="application/vnd.openxmlformats-package.core-properties+xml"/></Types>',
+  );
+  parts.set(
+    '_rels/.rels',
+    rels([
+      { id: 'rId1', type: `${REL}/officeDocument`, target: 'xl/workbook.xml' },
+      { id: 'rId2', type: `${PKG_REL}/metadata/core-properties`, target: 'docProps/core.xml' },
+    ]),
+  );
+  parts.set('docProps/core.xml', core(v.title));
+  parts.set(
+    'xl/workbook.xml',
+    `${XML}<workbook ${XLSX_NS}><sheets>${sheets
+      .map(
+        (s, i) =>
+          `<sheet name="${s.name}" sheetId="${i + 1}"${s.state ? ` state="${s.state}"` : ''} r:id="rIdS${i + 1}"/>`,
+      )
+      .join('')}</sheets></workbook>`,
+  );
+  const sheetPart = (s: { kind?: string }, i: number): string =>
+    s.kind === 'chartsheet' ? `chartsheets/sheet${i + 1}.xml` : `worksheets/sheet${i + 1}.xml`;
+  parts.set(
+    'xl/_rels/workbook.xml.rels',
+    rels([
+      { id: 'rIdStyles', type: `${REL}/styles`, target: 'styles.xml' },
+      { id: 'rIdSst', type: `${REL}/sharedStrings`, target: 'sharedStrings.xml' },
+      ...sheets.map((s, i) => ({
+        id: `rIdS${i + 1}`,
+        type: `${REL}/${s.kind ?? 'worksheet'}`,
+        target: sheetPart(s, i),
+      })),
+    ]),
+  );
+  parts.set(
+    'xl/styles.xml',
+    `${XML}<styleSheet xmlns="${NS_X}">${v.styles ?? DEFAULT_XLSX_STYLES}</styleSheet>`,
+  );
+  const sst = v.sharedStrings ?? [];
+  parts.set(
+    'xl/sharedStrings.xml',
+    `${XML}<sst xmlns="${NS_X}" count="${sst.length}" uniqueCount="${sst.length}">${sst
+      .map((x) => `<si>${x.startsWith('<') ? x : `<t>${x}</t>`}</si>`)
+      .join('')}</sst>`,
+  );
+  sheets.forEach((s, i) => {
+    const part = `xl/${sheetPart(s, i)}`;
+    const root = s.kind ?? 'worksheet';
+    parts.set(part, `${XML}<${root} ${XLSX_NS}>${s.content}</${root}>`);
+    if (s.rels && s.rels.length > 0) {
+      const dir = part.slice(0, part.lastIndexOf('/'));
+      const file = part.slice(part.lastIndexOf('/') + 1);
+      parts.set(
+        `${dir}/_rels/${file}.rels`,
+        rels(s.rels.map((r) => ({ ...r, type: `${REL}/${r.type}` }))),
+      );
+    }
+  });
+  return finish(parts, v);
+}
+
 function finish(parts: Map<string, string>, v: Vector): Uint8Array {
   for (const [name, content] of Object.entries(v.parts ?? {})) {
     if (content === null) parts.delete(name);
@@ -202,5 +291,6 @@ function finish(parts: Map<string, string>, v: Vector): Uint8Array {
 }
 
 export function buildVector(v: Vector): Uint8Array {
+  if (v.format === 'xlsx') return buildXlsx(v);
   return v.format === 'docx' ? buildDocx(v) : buildPptx(v);
 }
