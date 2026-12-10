@@ -61,6 +61,9 @@ npm install github:Xeltic69/office-a11y          # library + CLI in a project
 npx --yes github:Xeltic69/office-a11y --help      # one-off CLI run
 ```
 
+npm 11 may print an `allow-scripts` notice for the `prepare` build of a Git dependency; the build still runs
+(checked with npm 11.17 and Node 24 in a clean folder).
+
 The browser bundle (`dist/office-a11y.browser.js`, global `OfficeA11y`) is attached to each
 [release](https://github.com/Xeltic69/office-a11y/releases) and is also produced by `npm run build`.
 
