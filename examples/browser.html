@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <title>office-a11y in the browser</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <style>
+      body {
+        font-family: system-ui, sans-serif;
+        max-width: 60rem;
+        margin: 2rem auto;
+        padding: 0 1rem;
+      }
+      li.error {
+        color: #8a0000;
+      }
+      li.warning {
+        color: #7a4b00;
+      }
+      li.review {
+        color: #1f3864;
+      }
+    </style>
+  </head>
+  <body>
+    <h1>office-a11y</h1>
+    <p>
+      Choose a .docx or .pptx file. It is analysed inside this page; nothing is uploaded. Build the
+      bundle first with <code>npm run build</code> (creates
+      <code>dist/office-a11y.browser.js</code>).
+    </p>
+    <label>File <input id="file" type="file" accept=".docx,.pptx" /></label>
+    <p id="summary" role="status"></p>
+    <ul id="findings"></ul>
+    <script src="../dist/office-a11y.browser.js"></script>
+    <script>
+      document.getElementById('file').addEventListener('change', async (ev) => {
+        const file = ev.target.files[0];
+        const summary = document.getElementById('summary');
+        const list = document.getElementById('findings');
+        list.textContent = '';
+        if (!file) return;
+        try {
+          const bytes = new Uint8Array(await file.arrayBuffer());
+          const report = OfficeA11y.checkOffice(bytes, { fileName: file.name });
+          summary.textContent = `${report.summary.error} errors, ${report.summary.warning} warnings, ${report.summary.review} to review. Automated checks do not certify conformance.`;
+          for (const f of report.findings) {
+            const li = document.createElement('li');
+            li.className = f.severity;
+            // textContent only: finding texts contain content taken from the document.
+            li.textContent = `${f.severity}: ${f.ruleId} (${f.location.slide ? 'slide ' + f.location.slide + ', ' : ''}${f.location.description ?? f.location.part}) ${f.message} [WCAG ${f.wcag.join(', ')}]`;
+            list.appendChild(li);
+          }
+        } catch (e) {
+          summary.textContent = `Cannot check this file: ${e.message}`;
+        }
+      });
+    </script>
+  </body>
+</html>

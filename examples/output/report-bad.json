@@ -1,0 +1,131 @@
+{
+  "format": "docx",
+  "findings": [
+    {
+      "ruleId": "document-language",
+      "severity": "error",
+      "message": "No default language is set in the document defaults or the Normal style; screen readers cannot choose the right voice.",
+      "wcag": ["3.1.1"],
+      "en301549": ["10.3.1.1"],
+      "location": {
+        "part": "word/styles.xml",
+        "description": "document defaults"
+      }
+    },
+    {
+      "ruleId": "image-alt-missing",
+      "severity": "error",
+      "message": "The picture has no alternative text and is not marked as decorative.",
+      "wcag": ["1.1.1"],
+      "en301549": ["10.1.1.1"],
+      "location": {
+        "part": "word/document.xml",
+        "description": "paragraph 4, picture \"Picture 1\""
+      }
+    },
+    {
+      "ruleId": "table-header",
+      "severity": "error",
+      "message": "The table (3 rows, 2 columns) does not mark its first row as a header row (Table Properties > Row > \"Repeat as header row\").",
+      "wcag": ["1.3.1"],
+      "en301549": ["10.1.3.1"],
+      "location": {
+        "part": "word/document.xml",
+        "description": "table 1"
+      },
+      "excerpt": "Quarter | Sales"
+    },
+    {
+      "ruleId": "color-contrast",
+      "severity": "error",
+      "message": "Text colour #AAAAAA on #FFFFFF has contrast 2.32:1; 4.5:1 is required (1 text run, background assumed white).",
+      "wcag": ["1.4.3"],
+      "en301549": ["10.1.4.3"],
+      "location": {
+        "part": "word/document.xml",
+        "description": "paragraph 13"
+      },
+      "excerpt": "Pale grey footnote"
+    },
+    {
+      "ruleId": "document-title",
+      "severity": "warning",
+      "message": "The document title is not descriptive: it is a generic placeholder.",
+      "wcag": ["2.4.2"],
+      "en301549": ["10.2.4.2"],
+      "location": {
+        "part": "docProps/core.xml",
+        "description": "document properties"
+      },
+      "excerpt": "Document1"
+    },
+    {
+      "ruleId": "image-alt-quality",
+      "severity": "warning",
+      "message": "The alternative text of the picture is not useful: it looks like a file name.",
+      "wcag": ["1.1.1"],
+      "en301549": ["10.1.1.1"],
+      "location": {
+        "part": "word/document.xml",
+        "description": "paragraph 5, picture \"Picture 2\""
+      },
+      "excerpt": "IMG_2041.jpg"
+    },
+    {
+      "ruleId": "heading-order",
+      "severity": "warning",
+      "message": "Heading level jumps from 1 to 3.",
+      "wcag": ["1.3.1", "2.4.6"],
+      "en301549": ["10.1.3.1", "10.2.4.6"],
+      "location": {
+        "part": "word/document.xml",
+        "description": "paragraph 3"
+      },
+      "excerpt": "Details"
+    },
+    {
+      "ruleId": "link-text",
+      "severity": "warning",
+      "message": "The link text does not describe the target.",
+      "wcag": ["2.4.4"],
+      "en301549": ["10.2.4.4"],
+      "location": {
+        "part": "word/document.xml",
+        "description": "paragraph 12, link"
+      },
+      "excerpt": "click here"
+    }
+  ],
+  "summary": {
+    "error": 4,
+    "warning": 4,
+    "review": 0,
+    "total": 8
+  },
+  "rulesRun": [
+    "document-title",
+    "document-language",
+    "image-alt-missing",
+    "image-alt-quality",
+    "heading-order",
+    "heading-none",
+    "heading-empty",
+    "heading-fake",
+    "table-header",
+    "table-merged-cells",
+    "link-text",
+    "link-text-duplicate",
+    "color-contrast",
+    "list-manual",
+    "blank-paragraphs",
+    "floating-content"
+  ],
+  "stats": {
+    "images": 2,
+    "headings": 2,
+    "words": 17,
+    "tables": 1,
+    "links": 1
+  },
+  "file": "examples/report-bad.docx"
+}

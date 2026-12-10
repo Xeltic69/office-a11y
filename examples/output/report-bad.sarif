@@ -1,0 +1,672 @@
+{
+  "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+  "version": "2.1.0",
+  "runs": [
+    {
+      "tool": {
+        "driver": {
+          "name": "office-a11y",
+          "version": "0.1.0",
+          "informationUri": "https://github.com/Xeltic69/office-a11y",
+          "rules": [
+            {
+              "id": "document-title",
+              "name": "DocumentTitle",
+              "shortDescription": {
+                "text": "Document has a descriptive title"
+              },
+              "fullDescription": {
+                "text": "The core property \"title\" (docProps/core.xml) is missing, empty or a generic placeholder such as \"Document1\"."
+              },
+              "helpUri": "https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": ["accessibility", "wcag-2.4.2", "en301549-10.2.4.2"],
+                "appliesTo": ["docx", "pptx"]
+              }
+            },
+            {
+              "id": "document-language",
+              "name": "DocumentLanguage",
+              "shortDescription": {
+                "text": "Default language is set"
+              },
+              "fullDescription": {
+                "text": "No default proofing language can be determined (DOCX: document defaults or Normal style; PPTX: no run carries a lang attribute)."
+              },
+              "helpUri": "https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": ["accessibility", "wcag-3.1.1", "en301549-10.3.1.1"],
+                "appliesTo": ["docx", "pptx"]
+              }
+            },
+            {
+              "id": "image-alt-missing",
+              "name": "ImageAltMissing",
+              "shortDescription": {
+                "text": "Images and charts have alternative text"
+              },
+              "fullDescription": {
+                "text": "A picture, chart, diagram or embedded object has no description and is not marked as decorative."
+              },
+              "helpUri": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": ["accessibility", "wcag-1.1.1", "en301549-10.1.1.1"],
+                "appliesTo": ["docx", "pptx"]
+              }
+            },
+            {
+              "id": "image-alt-quality",
+              "name": "ImageAltQuality",
+              "shortDescription": {
+                "text": "Alternative text is meaningful"
+              },
+              "fullDescription": {
+                "text": "The alternative text looks like a file name, the default object name, a bare word such as \"image\", or auto-generated text that was never reviewed."
+              },
+              "helpUri": "https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": ["accessibility", "wcag-1.1.1", "en301549-10.1.1.1"],
+                "appliesTo": ["docx", "pptx"]
+              }
+            },
+            {
+              "id": "heading-order",
+              "name": "HeadingOrder",
+              "shortDescription": {
+                "text": "Heading levels do not skip"
+              },
+              "fullDescription": {
+                "text": "A heading level is skipped (for example Heading 1 followed directly by Heading 3), or the first heading is deeper than level 2."
+              },
+              "helpUri": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "accessibility",
+                  "wcag-1.3.1",
+                  "wcag-2.4.6",
+                  "en301549-10.1.3.1",
+                  "en301549-10.2.4.6"
+                ],
+                "appliesTo": ["docx"]
+              }
+            },
+            {
+              "id": "heading-none",
+              "name": "HeadingNone",
+              "shortDescription": {
+                "text": "Long documents use headings"
+              },
+              "fullDescription": {
+                "text": "The document has at least 500 words but no paragraph with a heading style or outline level."
+              },
+              "helpUri": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "accessibility",
+                  "wcag-1.3.1",
+                  "wcag-2.4.6",
+                  "en301549-10.1.3.1",
+                  "en301549-10.2.4.6"
+                ],
+                "appliesTo": ["docx"]
+              }
+            },
+            {
+              "id": "heading-empty",
+              "name": "HeadingEmpty",
+              "shortDescription": {
+                "text": "Headings are not empty"
+              },
+              "fullDescription": {
+                "text": "A paragraph with a heading style contains no text."
+              },
+              "helpUri": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "accessibility",
+                  "wcag-1.3.1",
+                  "wcag-2.4.6",
+                  "en301549-10.1.3.1",
+                  "en301549-10.2.4.6"
+                ],
+                "appliesTo": ["docx"]
+              }
+            },
+            {
+              "id": "heading-fake",
+              "name": "HeadingFake",
+              "shortDescription": {
+                "text": "Bold text is not used as a heading"
+              },
+              "fullDescription": {
+                "text": "A short, entirely bold and enlarged paragraph with a normal style may be a heading that is not marked up as one."
+              },
+              "helpUri": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html",
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": ["accessibility", "wcag-1.3.1", "en301549-10.1.3.1"],
+                "appliesTo": ["docx"]
+              }
+            },
+            {
+              "id": "table-header",
+              "name": "TableHeader",
+              "shortDescription": {
+                "text": "Data tables have a header row"
+              },
+              "fullDescription": {
+                "text": "A table with at least two rows does not mark its first row as a header row (DOCX: w:tblHeader, PPTX: tblPr firstRow)."
+              },
+              "helpUri": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": ["accessibility", "wcag-1.3.1", "en301549-10.1.3.1"],
+                "appliesTo": ["docx", "pptx"]
+              }
+            },
+            {
+              "id": "table-merged-cells",
+              "name": "TableMergedCells",
+              "shortDescription": {
+                "text": "Tables avoid merged or split cells"
+              },
+              "fullDescription": {
+                "text": "Merged cells make table navigation with assistive technology harder."
+              },
+              "helpUri": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": ["accessibility", "wcag-1.3.1", "en301549-10.1.3.1"],
+                "appliesTo": ["docx", "pptx"]
+              }
+            },
+            {
+              "id": "link-text",
+              "name": "LinkText",
+              "shortDescription": {
+                "text": "Link text describes the target"
+              },
+              "fullDescription": {
+                "text": "A hyperlink has no text, a non-descriptive text such as \"click here\", or only a raw URL."
+              },
+              "helpUri": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": ["accessibility", "wcag-2.4.4", "en301549-10.2.4.4"],
+                "appliesTo": ["docx", "pptx"]
+              }
+            },
+            {
+              "id": "link-text-duplicate",
+              "name": "LinkTextDuplicate",
+              "shortDescription": {
+                "text": "Identical link text points to one target"
+              },
+              "fullDescription": {
+                "text": "Two links share the same text but point to different destinations."
+              },
+              "helpUri": "https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": ["accessibility", "wcag-2.4.4", "en301549-10.2.4.4"],
+                "appliesTo": ["docx", "pptx"]
+              }
+            },
+            {
+              "id": "color-contrast",
+              "name": "ColorContrast",
+              "shortDescription": {
+                "text": "Text has sufficient contrast"
+              },
+              "fullDescription": {
+                "text": "Explicit text and background colours give less than 4.5:1 (3:1 for large text). Only explicit solid colours are evaluated."
+              },
+              "helpUri": "https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html",
+              "defaultConfiguration": {
+                "level": "error"
+              },
+              "properties": {
+                "tags": ["accessibility", "wcag-1.4.3", "en301549-10.1.4.3"],
+                "appliesTo": ["docx", "pptx"]
+              }
+            },
+            {
+              "id": "list-manual",
+              "name": "ListManual",
+              "shortDescription": {
+                "text": "Lists use list formatting"
+              },
+              "fullDescription": {
+                "text": "Consecutive paragraphs start with a typed bullet or number instead of using a real list."
+              },
+              "helpUri": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": ["accessibility", "wcag-1.3.1", "en301549-10.1.3.1"],
+                "appliesTo": ["docx"]
+              }
+            },
+            {
+              "id": "blank-paragraphs",
+              "name": "BlankParagraphs",
+              "shortDescription": {
+                "text": "Empty paragraphs are not used for spacing"
+              },
+              "fullDescription": {
+                "text": "Three or more consecutive empty paragraphs are announced as blank lines by screen readers."
+              },
+              "helpUri": "https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html",
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": ["accessibility", "wcag-1.3.1", "en301549-10.1.3.1"],
+                "appliesTo": ["docx"]
+              }
+            },
+            {
+              "id": "floating-content",
+              "name": "FloatingContent",
+              "shortDescription": {
+                "text": "Floating objects and text boxes keep a meaningful order"
+              },
+              "fullDescription": {
+                "text": "Anchored (floating) objects and text boxes are read at their anchor position, which may not match their visual position."
+              },
+              "helpUri": "https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence.html",
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": ["accessibility", "wcag-1.3.2", "en301549-10.1.3.2"],
+                "appliesTo": ["docx"]
+              }
+            },
+            {
+              "id": "slide-title-missing",
+              "name": "SlideTitleMissing",
+              "shortDescription": {
+                "text": "Every slide has a title"
+              },
+              "fullDescription": {
+                "text": "A slide has no title placeholder, or its title placeholder is empty."
+              },
+              "helpUri": "https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": [
+                  "accessibility",
+                  "wcag-2.4.2",
+                  "wcag-2.4.6",
+                  "en301549-10.2.4.2",
+                  "en301549-10.2.4.6"
+                ],
+                "appliesTo": ["pptx"]
+              }
+            },
+            {
+              "id": "slide-title-duplicate",
+              "name": "SlideTitleDuplicate",
+              "shortDescription": {
+                "text": "Slide titles are unique"
+              },
+              "fullDescription": {
+                "text": "Two or more slides share the same title."
+              },
+              "helpUri": "https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html",
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "accessibility",
+                  "wcag-2.4.2",
+                  "wcag-2.4.6",
+                  "en301549-10.2.4.2",
+                  "en301549-10.2.4.6"
+                ],
+                "appliesTo": ["pptx"]
+              }
+            },
+            {
+              "id": "reading-order",
+              "name": "ReadingOrder",
+              "shortDescription": {
+                "text": "Reading order matches the visual order"
+              },
+              "fullDescription": {
+                "text": "The stored shape order (which is the reading order) differs strongly from the top-to-bottom, left-to-right position, or the title is not the first shape."
+              },
+              "helpUri": "https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence.html",
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": ["accessibility", "wcag-1.3.2", "en301549-10.1.3.2"],
+                "appliesTo": ["pptx"]
+              }
+            },
+            {
+              "id": "media-alternatives",
+              "name": "MediaAlternatives",
+              "shortDescription": {
+                "text": "Audio and video need alternatives"
+              },
+              "fullDescription": {
+                "text": "The slide contains audio or video. Captions, transcripts and audio description cannot be verified automatically."
+              },
+              "helpUri": "https://www.w3.org/WAI/WCAG22/Understanding/audio-only-and-video-only-prerecorded.html",
+              "defaultConfiguration": {
+                "level": "note"
+              },
+              "properties": {
+                "tags": [
+                  "accessibility",
+                  "wcag-1.2.1",
+                  "wcag-1.2.2",
+                  "wcag-1.2.3",
+                  "en301549-10.1.2.1",
+                  "en301549-10.1.2.2",
+                  "en301549-10.1.2.3"
+                ],
+                "appliesTo": ["pptx"]
+              }
+            },
+            {
+              "id": "auto-advance",
+              "name": "AutoAdvance",
+              "shortDescription": {
+                "text": "Slides do not advance on a timer"
+              },
+              "fullDescription": {
+                "text": "A slide transition advances automatically after a time (p:transition advTm), which can be too fast to read."
+              },
+              "helpUri": "https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html",
+              "defaultConfiguration": {
+                "level": "warning"
+              },
+              "properties": {
+                "tags": ["accessibility", "wcag-2.2.1", "en301549-10.2.2.1"],
+                "appliesTo": ["pptx"]
+              }
+            }
+          ]
+        }
+      },
+      "artifacts": [
+        {
+          "location": {
+            "uri": "examples/report-bad.docx"
+          }
+        }
+      ],
+      "results": [
+        {
+          "ruleId": "document-language",
+          "ruleIndex": 1,
+          "level": "error",
+          "message": {
+            "text": "No default language is set in the document defaults or the Normal style; screen readers cannot choose the right voice."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/report-bad.docx"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "word/styles.xml / document defaults",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "wcag": ["3.1.1"],
+            "en301549": ["10.3.1.1"],
+            "severity": "error"
+          }
+        },
+        {
+          "ruleId": "image-alt-missing",
+          "ruleIndex": 2,
+          "level": "error",
+          "message": {
+            "text": "The picture has no alternative text and is not marked as decorative."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/report-bad.docx"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "word/document.xml / paragraph 4, picture \"Picture 1\"",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "wcag": ["1.1.1"],
+            "en301549": ["10.1.1.1"],
+            "severity": "error"
+          }
+        },
+        {
+          "ruleId": "table-header",
+          "ruleIndex": 8,
+          "level": "error",
+          "message": {
+            "text": "The table (3 rows, 2 columns) does not mark its first row as a header row (Table Properties > Row > \"Repeat as header row\")."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/report-bad.docx"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "word/document.xml / table 1",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "wcag": ["1.3.1"],
+            "en301549": ["10.1.3.1"],
+            "severity": "error",
+            "excerpt": "Quarter | Sales"
+          }
+        },
+        {
+          "ruleId": "color-contrast",
+          "ruleIndex": 12,
+          "level": "error",
+          "message": {
+            "text": "Text colour #AAAAAA on #FFFFFF has contrast 2.32:1; 4.5:1 is required (1 text run, background assumed white)."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/report-bad.docx"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "word/document.xml / paragraph 13",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "wcag": ["1.4.3"],
+            "en301549": ["10.1.4.3"],
+            "severity": "error",
+            "excerpt": "Pale grey footnote"
+          }
+        },
+        {
+          "ruleId": "document-title",
+          "ruleIndex": 0,
+          "level": "warning",
+          "message": {
+            "text": "The document title is not descriptive: it is a generic placeholder."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/report-bad.docx"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "docProps/core.xml / document properties",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "wcag": ["2.4.2"],
+            "en301549": ["10.2.4.2"],
+            "severity": "warning",
+            "excerpt": "Document1"
+          }
+        },
+        {
+          "ruleId": "image-alt-quality",
+          "ruleIndex": 3,
+          "level": "warning",
+          "message": {
+            "text": "The alternative text of the picture is not useful: it looks like a file name."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/report-bad.docx"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "word/document.xml / paragraph 5, picture \"Picture 2\"",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "wcag": ["1.1.1"],
+            "en301549": ["10.1.1.1"],
+            "severity": "warning",
+            "excerpt": "IMG_2041.jpg"
+          }
+        },
+        {
+          "ruleId": "heading-order",
+          "ruleIndex": 4,
+          "level": "warning",
+          "message": {
+            "text": "Heading level jumps from 1 to 3."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/report-bad.docx"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "word/document.xml / paragraph 3",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "wcag": ["1.3.1", "2.4.6"],
+            "en301549": ["10.1.3.1", "10.2.4.6"],
+            "severity": "warning",
+            "excerpt": "Details"
+          }
+        },
+        {
+          "ruleId": "link-text",
+          "ruleIndex": 10,
+          "level": "warning",
+          "message": {
+            "text": "The link text does not describe the target."
+          },
+          "locations": [
+            {
+              "physicalLocation": {
+                "artifactLocation": {
+                  "uri": "examples/report-bad.docx"
+                }
+              },
+              "logicalLocations": [
+                {
+                  "fullyQualifiedName": "word/document.xml / paragraph 12, link",
+                  "kind": "member"
+                }
+              ]
+            }
+          ],
+          "properties": {
+            "wcag": ["2.4.4"],
+            "en301549": ["10.2.4.4"],
+            "severity": "warning",
+            "excerpt": "click here"
+          }
+        }
+      ]
+    }
+  ]
+}

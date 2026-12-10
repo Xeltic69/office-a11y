@@ -1,0 +1,23 @@
+# Example workflow for a repository that stores Office documents: scan them on every push and
+# show the findings in GitHub code scanning. Copy to .github/workflows/office-a11y.yml.
+name: Office accessibility
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+  security-events: write
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save github:Xeltic69/office-a11y
+      # Exit code 1 means findings; keep the job going so that the SARIF file is uploaded.
+      - run: npx office-a11y docs --format sarif --output office-a11y.sarif --fail-on none
+      - uses: github/codeql-action/upload-sarif@v3
+        with:
+          sarif_file: office-a11y.sarif
