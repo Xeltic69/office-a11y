@@ -1,0 +1,71 @@
+{
+  "name": "office-a11y",
+  "version": "0.1.0",
+  "description": "Accessibility checker for DOCX and PPTX files against WCAG 2.2 and EN 301 549 clause 10. TypeScript library for Node and the browser, plus a CLI with JSON and SARIF output.",
+  "type": "module",
+  "license": "MIT",
+  "author": "Xeltic69 and contributors",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Xeltic69/office-a11y.git"
+  },
+  "homepage": "https://github.com/Xeltic69/office-a11y#readme",
+  "bugs": "https://github.com/Xeltic69/office-a11y/issues",
+  "keywords": [
+    "accessibility",
+    "a11y",
+    "wcag",
+    "en-301-549",
+    "docx",
+    "pptx",
+    "sarif",
+    "ooxml"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "main": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "default": "./dist/index.js"
+    },
+    "./browser": "./dist/office-a11y.browser.js",
+    "./package.json": "./package.json"
+  },
+  "bin": {
+    "office-a11y": "./dist/bin.js"
+  },
+  "files": [
+    "dist",
+    "test-vectors",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "scripts": {
+    "build": "tsc -p tsconfig.build.json && node scripts/bundle-browser.mjs",
+    "prepare": "npm run build",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "lint": "eslint . && prettier --check .",
+    "format": "prettier --write .",
+    "examples": "node scripts/make-examples.mjs"
+  },
+  "dependencies": {
+    "fflate": "^0.8.2"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.0.0",
+    "@types/node": "^22.0.0",
+    "ajv": "^8.17.0",
+    "ajv-draft-04": "^1.0.0",
+    "esbuild": "^0.25.0",
+    "eslint": "^9.0.0",
+    "prettier": "^3.3.0",
+    "typescript": "^5.6.0",
+    "typescript-eslint": "^8.0.0",
+    "vitest": "^3.0.0"
+  }
+}

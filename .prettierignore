@@ -1,0 +1,9 @@
+dist
+node_modules
+package-lock.json
+test-vectors/schema
+test-vectors/*.json
+examples/*.docx
+examples/*.pptx
+examples/*.sarif
+examples/*.json
