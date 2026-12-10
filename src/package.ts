@@ -195,6 +195,13 @@ const PPTX_TYPES = [
   'application/vnd.ms-powerpoint.template.macroEnabledTemplate.main+xml',
 ];
 
+const XLSX_TYPES = [
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml',
+  'application/vnd.openxmlformats-officedocument.spreadsheetml.template.main+xml',
+  'application/vnd.ms-excel.sheet.macroEnabled.main+xml',
+  'application/vnd.ms-excel.template.macroEnabled.main+xml',
+];
+
 export interface PackageInfo {
   format: OfficeFormat;
   mainPart: string;
@@ -213,13 +220,23 @@ export function detectFormat(pkg: OpcPackage): PackageInfo {
   if (!main) {
     throw new OfficeA11yError('unsupported', 'The package has no officeDocument relationship.');
   }
+  if (!pkg.has(main.target)) {
+    throw new OfficeA11yError(
+      'corrupt',
+      `The main part ${main.target} named by the package relationships is missing.`,
+    );
+  }
   const ct = pkg.contentType(main.target) ?? '';
   let format: OfficeFormat | undefined;
   if (DOCX_TYPES.includes(ct)) format = 'docx';
   else if (PPTX_TYPES.includes(ct)) format = 'pptx';
+  else if (XLSX_TYPES.includes(ct)) format = 'xlsx';
   if (!format) {
-    if (ct.includes('spreadsheetml')) {
-      throw new OfficeA11yError('unsupported', 'XLSX is not supported yet (only DOCX and PPTX).');
+    if (ct.startsWith('application/vnd.ms-excel.sheet.binary')) {
+      throw new OfficeA11yError(
+        'unsupported',
+        'Binary Excel workbooks (.xlsb) are not supported (only DOCX, PPTX and XLSX).',
+      );
     }
     throw new OfficeA11yError(
       'unsupported',

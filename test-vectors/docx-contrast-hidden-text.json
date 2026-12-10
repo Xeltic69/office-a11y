@@ -1,0 +1,8 @@
+{
+  "description": "Hidden text (w:vanish) with a light colour is not checked for contrast.",
+  "format": "docx",
+  "body": "<w:p><w:pPr><w:pStyle w:val=\"Heading1\"/></w:pPr><w:r><w:t xml:space=\"preserve\">T</w:t></w:r></w:p><w:p><w:r><w:rPr><w:vanish/><w:color w:val=\"DDDDDD\"/></w:rPr><w:t>Hidden note</w:t></w:r></w:p>",
+  "expect": {
+    "counts": {}
+  }
+}

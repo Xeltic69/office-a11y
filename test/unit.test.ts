@@ -95,7 +95,7 @@ describe('input handling', () => {
     expect(() => checkOffice(zip)).toThrowError(/Content_Types/);
   });
 
-  it('rejects XLSX with a clear message', () => {
+  it('rejects binary XLSB workbooks with a clear message', () => {
     const base = buildDocx({
       description: '',
       format: 'docx',
@@ -103,10 +103,10 @@ describe('input handling', () => {
       expect: { counts: {} },
       parts: {
         '[Content_Types].xml':
-          '<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/></Types>',
+          '<?xml version="1.0"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Override PartName="/word/document.xml" ContentType="application/vnd.ms-excel.sheet.binary.macroEnabled.main"/></Types>',
       },
     });
-    expect(() => checkOffice(base)).toThrowError(/XLSX/);
+    expect(() => checkOffice(base)).toThrowError(/xlsb/);
   });
 
   it('fails loudly instead of silently skipping a malformed slide', () => {

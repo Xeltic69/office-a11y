@@ -13,6 +13,8 @@ import { child, childrenNamed, findAll, relAttr, walk, type XNode } from '../xml
 import {
   SKIP_FALLBACK,
   altQualityIssue,
+  drawingAlt,
+  titleOnlyFinding,
   coreTitle,
   genericTitleReason,
   isOn,
@@ -489,8 +491,12 @@ const imageRules: PptxRule = (ctx, emit) => {
       const decorative = findAll(cNvPr, 'decorative').some((x) => isOn(x.attrs['val'], true));
       if (decorative) continue;
       const name = cNvPr.attrs['name'];
-      const alt = (cNvPr.attrs['descr'] ?? cNvPr.attrs['title'] ?? '').trim();
+      const { alt, title, titleOnly } = drawingAlt(cNvPr);
       const loc = slideLoc(slide, `${kind}${name ? ` "${name}"` : ''}`);
+      if (titleOnly) {
+        emit(titleOnlyFinding(kind, title, loc));
+        continue;
+      }
       if (!alt) {
         emit(
           makeFinding(

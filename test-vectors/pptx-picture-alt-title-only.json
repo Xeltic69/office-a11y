@@ -1,0 +1,15 @@
+{
+  "description": "Picture with p:cNvPr@title but no descr: reported as a warning.",
+  "format": "pptx",
+  "slides": [
+    "<p:sp><p:nvSpPr><p:cNvPr id=\"2\" name=\"Title 1\"/><p:cNvSpPr/><p:nvPr><p:ph type=\"title\"/></p:nvPr></p:nvSpPr><p:spPr></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang=\"en-US\"></a:rPr><a:t>Overview</a:t></a:r></a:p></p:txBody></p:sp><p:pic><p:nvPicPr><p:cNvPr id=\"4\" name=\"Picture 3\" title=\"Team photo\"></p:cNvPr><p:cNvPicPr/><p:nvPr/></p:nvPicPr><p:blipFill><a:blip r:embed=\"rIdImg\"/></p:blipFill><p:spPr><a:xfrm><a:off x=\"457200\" y=\"3000000\"/><a:ext cx=\"914400\" cy=\"914400\"/></a:xfrm></p:spPr></p:pic>"
+  ],
+  "expect": {
+    "counts": {
+      "image-alt-missing": 1
+    },
+    "severity": {
+      "image-alt-missing": "warning"
+    }
+  }
+}

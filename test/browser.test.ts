@@ -1,3 +1,4 @@
+import { VERSION } from '../src/index.js';
 import { existsSync, readFileSync } from 'node:fs';
 import vm from 'node:vm';
 import { describe, expect, it } from 'vitest';
@@ -24,6 +25,6 @@ describe.skipIf(!existsSync(bundle))('browser bundle', () => {
     });
     const report = api.checkOffice(new Uint8Array(bytes));
     expect(report.findings.map((f) => f.ruleId)).toEqual(['document-title']);
-    expect(api.VERSION).toBe('0.1.0');
+    expect(api.VERSION).toBe(VERSION);
   });
 });

@@ -14,6 +14,9 @@ import {
   SKIP_FALLBACK,
   altQualityIssue,
   coreTitle,
+  drawingAlt,
+  hyperlinkFieldTarget,
+  titleOnlyFinding,
   genericTitleReason,
   isOn,
   langStatus,
@@ -314,8 +317,12 @@ const imageRules: DocxRule = (ctx, emit) => {
       const label = `${kind}${name ? ` "${name}"` : ''}`;
       const decorative = findAll(docPr, 'decorative').some((x) => isOn(x.attrs['val'], true));
       if (decorative) continue;
-      const alt = (docPr.attrs['descr'] ?? docPr.attrs['title'] ?? '').trim();
+      const { alt, title, titleOnly } = drawingAlt(docPr);
       const loc = ctx.loc(part.part, d, label);
+      if (titleOnly) {
+        emit(titleOnlyFinding(kind, title, loc));
+        continue;
+      }
       if (!alt) {
         emit(
           makeFinding(
@@ -539,11 +546,55 @@ function collectLinks(ctx: DocxContext): DocLink[] {
       out.push({ text, target, node: h, part: part.part });
     }
     for (const f of findAll(part.root, 'fldSimple', { skipSubtree: SKIP_FALLBACK })) {
-      const m = /^\s*HYPERLINK\s+(?:\\\w+\s+)*"([^"]*)"/i.exec(f.attrs['instr'] ?? '');
-      if (!m) continue;
-      out.push({ text: ctx.text(f).trim(), target: m[1] as string, node: f, part: part.part });
+      const target = hyperlinkFieldTarget(f.attrs['instr'] ?? '');
+      if (target === undefined) continue;
+      out.push({ text: ctx.text(f).trim(), target, node: f, part: part.part });
     }
+    out.push(...complexFieldLinks(part));
   }
+  return out;
+}
+
+interface OpenField {
+  instr: string;
+  text: string;
+  inResult: boolean;
+  node: XNode;
+}
+
+/**
+ * HYPERLINK complex fields: w:fldChar begin, w:instrText, w:fldChar separate, the result runs,
+ * w:fldChar end. Fields can span runs and paragraphs and can be nested (e.g. a PAGEREF inside a
+ * table-of-contents link), so a stack is kept while walking the part in document order.
+ */
+function complexFieldLinks(part: DocPart): DocLink[] {
+  const out: DocLink[] = [];
+  const stack: OpenField[] = [];
+  walk(
+    part.root,
+    (n) => {
+      if (n.name === 'fldChar') {
+        const type = n.attrs['fldCharType'];
+        if (type === 'begin') stack.push({ instr: '', text: '', inResult: false, node: n });
+        else if (type === 'separate') {
+          const top = stack[stack.length - 1];
+          if (top) top.inResult = true;
+        } else if (type === 'end') {
+          const f = stack.pop();
+          const target = f ? hyperlinkFieldTarget(f.instr) : undefined;
+          if (f && target !== undefined) {
+            out.push({ text: f.text.trim(), target, node: f.node, part: part.part });
+          }
+        }
+      } else if (n.name === 'instrText') {
+        const top = stack[stack.length - 1];
+        if (top && !top.inResult) top.instr += n.text;
+      } else if (n.name === 't' || n.name === 'tab') {
+        for (const f of stack) if (f.inResult) f.text += n.name === 't' ? n.text : '\t';
+      }
+    },
+    { skipSubtree: SKIP_FALLBACK },
+  );
   return out;
 }
 
@@ -642,6 +693,9 @@ const contrastRule: DocxRule = (ctx, emit) => {
     for (const r of findAll(part.root, 'r', { skipSubtree: SKIP_FALLBACK })) {
       const text = ctx.text(r);
       if (!text.trim()) continue;
+      // Hidden text (w:vanish) is neither displayed nor printed, so it has no visible contrast.
+      const vanish = ctx.runProp(r, 'vanish');
+      if (vanish && isOn(vanish.attrs['val'])) continue;
       const fg = parseHex(ctx.runProp(r, 'color')?.attrs['val']);
       if (!fg) continue;
       const rPr = child(r, 'rPr');

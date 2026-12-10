@@ -1,6 +1,6 @@
 {
   "name": "office-a11y",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Accessibility checker for DOCX and PPTX files against WCAG 2.2 and EN 301 549 clause 10. TypeScript library for Node and the browser, plus a CLI with JSON and SARIF output.",
   "type": "module",
   "license": "MIT",
@@ -66,6 +66,6 @@
     "prettier": "^3.3.0",
     "typescript": "^5.6.0",
     "typescript-eslint": "^8.0.0",
-    "vitest": "^3.0.0"
+    "vitest": "^4.1.12"
   }
 }
