@@ -286,7 +286,7 @@ function normalizePhType(t: string | undefined): string {
 }
 
 /** Walk shapes of a slide in stored (reading) order, descending into groups. */
-function shapesOf(slide: Slide): XNode[] {
+function shapesOf(slide: Pick<Slide, 'root'>): XNode[] {
   const out: XNode[] = [];
   const tree = child(child(slide.root, 'cSld'), 'spTree');
   if (!tree) return out;
@@ -464,8 +464,26 @@ const MEDIA_NAMES = new Set(['audioFile', 'videoFile', 'wavAudioFile', 'quickTim
 
 const imageRules: PptxRule = (ctx, emit) => {
   let images = 0;
-  for (const slide of ctx.slides) {
-    for (const shape of shapesOf(slide)) {
+  const containers: Array<{ part: string; root: XNode; slide?: Slide; templateLabel?: string }> =
+    ctx.slides.map((slide) => ({ part: slide.part, root: slide.root, slide }));
+  const contentTypePrefix = 'application/vnd.openxmlformats-officedocument.presentationml.';
+  for (const part of ctx.pkg.partNames) {
+    const contentType = ctx.pkg.contentType(part);
+    if (
+      contentType !== `${contentTypePrefix}slideLayout+xml` &&
+      contentType !== `${contentTypePrefix}slideMaster+xml`
+    )
+      continue;
+    const root = ctx.pkg.xml(part);
+    if (!root) continue;
+    const label = root.name === 'sldLayout' ? 'Slide layout' : 'Slide master';
+    const name =
+      child(root, 'cSld')?.attrs['name']?.trim() || part.slice(part.lastIndexOf('/') + 1);
+    containers.push({ part, root, templateLabel: `${label} "${name}"` });
+  }
+  for (const container of containers) {
+    for (const shape of shapesOf(container)) {
+      if (container.templateLabel && shape.name !== 'pic') continue;
       const cNvPr = nvProps(shape);
       if (!cNvPr) continue;
       let kind: string | undefined;
@@ -492,7 +510,10 @@ const imageRules: PptxRule = (ctx, emit) => {
       if (decorative) continue;
       const name = cNvPr.attrs['name'];
       const { alt, title, titleOnly } = drawingAlt(cNvPr);
-      const loc = slideLoc(slide, `${kind}${name ? ` "${name}"` : ''}`);
+      const description = `${kind}${name ? ` "${name}"` : ''}`;
+      const loc = container.slide
+        ? slideLoc(container.slide, description)
+        : { part: container.part, description: `${container.templateLabel}, ${description}` };
       if (titleOnly) {
         emit(titleOnlyFinding(kind, title, loc));
         continue;
