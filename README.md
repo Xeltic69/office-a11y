@@ -203,7 +203,7 @@ DOCX, PPTX and XLSX.
 - Language: only the document default is checked (SC 3.1.1), not language changes of passages (3.1.2).
 - Findings carry paragraph numbers, table numbers, slide numbers and shape names, not page numbers
   (Office files have no stored pagination).
-- PPTX layouts and masters are not themselves checked, only slides.
+- PPTX picture alt-text checks include layouts and masters. Other slide rules apply to slides.
 - Alternative text is read from `descr` only. An object that has only a `title` is reported as a
   warning (ECMA-376 defines `descr` as the alternative text; current Office versions edit only the
   description).

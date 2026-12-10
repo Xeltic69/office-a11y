@@ -490,6 +490,39 @@ add('pptx-picture-no-alt', {
   expect: expect({ 'image-alt-missing': 1 }),
 });
 
+const templatePicture = (kind, name, description) =>
+  `<p:${kind} xmlns:p="http://schemas.openxmlformats.org/presentationml/2006/main" xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><p:cSld name="${name}"><p:spTree>${pic(4, 'Logo', description, '', { x: 457200, y: 3000000 })}</p:spTree></p:cSld></p:${kind}>`;
+
+add('pptx-template-pictures-no-alt', {
+  description: 'Each template picture is reported once even when two slides use the layout.',
+  format: 'pptx',
+  slides: [okSlide, okSlide.replace('>Overview<', '>Details<')],
+  parts: {
+    'ppt/slideLayouts/slideLayout1.xml': templatePicture('sldLayout', 'Overview layout', null),
+    'ppt/slideMasters/slideMaster1.xml': templatePicture('sldMaster', 'Company theme', null),
+  },
+  expect: expect({ 'image-alt-missing': 2 }),
+});
+
+add('pptx-template-pictures-with-alt', {
+  description: 'Described template pictures do not trigger a missing-alt finding.',
+  format: 'pptx',
+  slides: [okSlide],
+  parts: {
+    'ppt/slideLayouts/slideLayout1.xml': templatePicture(
+      'sldLayout',
+      'Overview layout',
+      'Two overlapping blue diamonds',
+    ),
+    'ppt/slideMasters/slideMaster1.xml': templatePicture(
+      'sldMaster',
+      'Company theme',
+      'Company badge with three yellow stars',
+    ),
+  },
+  expect: expect({}),
+});
+
 add('pptx-picture-decorative', {
   description: 'Picture marked as decorative needs no alt text.',
   format: 'pptx',

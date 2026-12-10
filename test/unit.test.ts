@@ -4,7 +4,27 @@ import { describe, expect, it } from 'vitest';
 import { applyLuminance, contrastRatio, parseHex, requiredRatio } from '../src/color.js';
 import { checkOffice, listRules, OfficeA11yError, VERSION } from '../src/index.js';
 import { parseXml, relAttr } from '../src/xml.js';
-import { buildDocx, buildPptx } from './build.js';
+import { buildDocx, buildPptx, type Vector } from './build.js';
+
+it('identifies the source layout and master for inherited pictures', () => {
+  const fixture = new URL('../test-vectors/pptx-template-pictures-no-alt.json', import.meta.url);
+  const vector = JSON.parse(readFileSync(fixture, 'utf8')) as Vector;
+  const report = checkOffice(buildPptx(vector), { fileName: 'templates.pptx' });
+  const locations = report.findings.map((finding) => finding.location);
+  expect(locations).toHaveLength(2);
+  expect(locations).toEqual(
+    expect.arrayContaining([
+      {
+        part: 'ppt/slideLayouts/slideLayout1.xml',
+        description: 'Slide layout "Overview layout", picture "Logo"',
+      },
+      {
+        part: 'ppt/slideMasters/slideMaster1.xml',
+        description: 'Slide master "Company theme", picture "Logo"',
+      },
+    ]),
+  );
+});
 
 describe('xml parser', () => {
   it('reduces names to local names and keeps prefixed attributes', () => {
