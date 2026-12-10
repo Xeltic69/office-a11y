@@ -1,0 +1,10 @@
+{
+  "description": "Legacy VML picture without alt attribute.",
+  "format": "docx",
+  "body": "<w:p><w:pPr><w:pStyle w:val=\"Heading1\"/></w:pPr><w:r><w:t xml:space=\"preserve\">T</w:t></w:r></w:p><w:p><w:r><w:pict><v:shape id=\"s1\" type=\"#_x0000_t75\"><v:imagedata r:id=\"rIdImg\"/></v:shape></w:pict></w:r></w:p>",
+  "expect": {
+    "counts": {
+      "image-alt-missing": 1
+    }
+  }
+}

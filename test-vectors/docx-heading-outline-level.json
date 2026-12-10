@@ -1,0 +1,10 @@
+{
+  "description": "A direct w:outlineLvl makes a paragraph a heading even with the Normal style.",
+  "format": "docx",
+  "body": "<w:p><w:pPr><w:pStyle w:val=\"Heading1\"/></w:pPr><w:r><w:t xml:space=\"preserve\">One</w:t></w:r></w:p><w:p><w:pPr><w:outlineLvl w:val=\"3\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Jump</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">Body</w:t></w:r></w:p>",
+  "expect": {
+    "counts": {
+      "heading-order": 1
+    }
+  }
+}

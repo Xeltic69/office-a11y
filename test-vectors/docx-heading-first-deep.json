@@ -1,0 +1,13 @@
+{
+  "description": "First heading is level 3: reported for review only.",
+  "format": "docx",
+  "body": "<w:p><w:pPr><w:pStyle w:val=\"Heading3\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Deep start</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">x</w:t></w:r></w:p>",
+  "expect": {
+    "counts": {
+      "heading-order": 1
+    },
+    "severity": {
+      "heading-order": "review"
+    }
+  }
+}

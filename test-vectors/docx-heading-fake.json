@@ -1,0 +1,13 @@
+{
+  "description": "Short, bold, 16 pt paragraph with the Normal style.",
+  "format": "docx",
+  "body": "<w:p><w:pPr><w:pStyle w:val=\"Heading1\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Real</w:t></w:r></w:p><w:p><w:r><w:rPr><w:b/><w:sz w:val=\"32\"/></w:rPr><w:t xml:space=\"preserve\">Fake heading</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">Body text.</w:t></w:r></w:p>",
+  "expect": {
+    "counts": {
+      "heading-fake": 1
+    },
+    "severity": {
+      "heading-fake": "review"
+    }
+  }
+}

@@ -1,0 +1,12 @@
+{
+  "description": "Same text and same target is fine.",
+  "format": "docx",
+  "body": "<w:p><w:pPr><w:pStyle w:val=\"Heading1\"/></w:pPr><w:r><w:t xml:space=\"preserve\">T</w:t></w:r></w:p><w:p><w:hyperlink r:id=\"rId9\"><w:r><w:rPr><w:rStyle w:val=\"Hyperlink\"/></w:rPr><w:t>Annual report</w:t></w:r></w:hyperlink><w:r><w:t xml:space=\"preserve\"> and </w:t></w:r><w:hyperlink r:id=\"rId10\"><w:r><w:rPr><w:rStyle w:val=\"Hyperlink\"/></w:rPr><w:t>Annual report</w:t></w:r></w:hyperlink></w:p>",
+  "hyperlinks": {
+    "rId9": "https://example.org/2023",
+    "rId10": "https://example.org/2023/"
+  },
+  "expect": {
+    "counts": {}
+  }
+}

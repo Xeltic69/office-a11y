@@ -1,0 +1,10 @@
+{
+  "description": "White text on yellow highlight.",
+  "format": "docx",
+  "body": "<w:p><w:pPr><w:pStyle w:val=\"Heading1\"/></w:pPr><w:r><w:t xml:space=\"preserve\">T</w:t></w:r></w:p><w:p><w:r><w:rPr><w:color w:val=\"FFFFFF\"/><w:highlight w:val=\"yellow\"/></w:rPr><w:t xml:space=\"preserve\">Hard to read</w:t></w:r></w:p>",
+  "expect": {
+    "counts": {
+      "color-contrast": 1
+    }
+  }
+}

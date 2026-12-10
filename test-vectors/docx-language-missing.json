@@ -1,0 +1,13 @@
+{
+  "description": "Neither docDefaults nor the Normal style carries a w:lang (WCAG 3.1.1).",
+  "format": "docx",
+  "body": "<w:p><w:pPr><w:pStyle w:val=\"Heading1\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Heading</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">Text.</w:t></w:r></w:p>",
+  "parts": {
+    "word/styles.xml": "<?xml version=\"1.0\" encoding=\"UTF-8\" standalone=\"yes\"?><w:styles xmlns:w=\"http://schemas.openxmlformats.org/wordprocessingml/2006/main\"><w:style w:type=\"paragraph\" w:default=\"1\" w:styleId=\"Normal\"><w:name w:val=\"Normal\"/></w:style><w:style w:type=\"paragraph\" w:styleId=\"Heading1\"><w:name w:val=\"heading 1\"/><w:basedOn w:val=\"Normal\"/><w:pPr><w:outlineLvl w:val=\"0\"/></w:pPr></w:style></w:styles>"
+  },
+  "expect": {
+    "counts": {
+      "document-language": 1
+    }
+  }
+}

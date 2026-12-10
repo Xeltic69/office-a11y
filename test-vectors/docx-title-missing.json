@@ -1,0 +1,14 @@
+{
+  "description": "No dc:title in docProps/core.xml (WCAG 2.4.2, EN 301 549 10.2.4.2).",
+  "format": "docx",
+  "title": null,
+  "body": "<w:p><w:pPr><w:pStyle w:val=\"Heading1\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Heading</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">Text.</w:t></w:r></w:p>",
+  "expect": {
+    "counts": {
+      "document-title": 1
+    },
+    "severity": {
+      "document-title": "error"
+    }
+  }
+}

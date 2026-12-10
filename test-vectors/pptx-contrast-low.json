@@ -1,0 +1,12 @@
+{
+  "description": "Light grey text (BFBFBF, 1.8:1) on the default white background.",
+  "format": "pptx",
+  "slides": [
+    "<p:sp><p:nvSpPr><p:cNvPr id=\"2\" name=\"Title 1\"/><p:cNvSpPr/><p:nvPr><p:ph type=\"title\"/></p:nvPr></p:nvSpPr><p:spPr></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang=\"en-US\"></a:rPr><a:t>Contrast</a:t></a:r></a:p></p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id=\"3\" name=\"Grey\"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x=\"457200\" y=\"1700000\"/><a:ext cx=\"4000000\" cy=\"600000\"/></a:xfrm></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang=\"en-US\"><a:solidFill><a:srgbClr val=\"BFBFBF\"/></a:solidFill></a:rPr><a:t>Pale</a:t></a:r></a:p></p:txBody></p:sp>"
+  ],
+  "expect": {
+    "counts": {
+      "color-contrast": 1
+    }
+  }
+}

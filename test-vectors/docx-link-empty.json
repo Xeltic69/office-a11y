@@ -1,0 +1,16 @@
+{
+  "description": "Hyperlink without any text.",
+  "format": "docx",
+  "body": "<w:p><w:pPr><w:pStyle w:val=\"Heading1\"/></w:pPr><w:r><w:t xml:space=\"preserve\">T</w:t></w:r></w:p><w:p><w:hyperlink r:id=\"rId9\"/></w:p>",
+  "hyperlinks": {
+    "rId9": "https://example.org/a"
+  },
+  "expect": {
+    "counts": {
+      "link-text": 1
+    },
+    "severity": {
+      "link-text": "error"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "description": "Four empty paragraphs in a row.",
+  "format": "docx",
+  "body": "<w:p><w:pPr><w:pStyle w:val=\"Heading1\"/></w:pPr><w:r><w:t xml:space=\"preserve\">T</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">a</w:t></w:r></w:p><w:p/><w:p/><w:p/><w:p/><w:p><w:r><w:t xml:space=\"preserve\">b</w:t></w:r></w:p>",
+  "expect": {
+    "counts": {
+      "blank-paragraphs": 1
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "description": "Typed bullets instead of a list.",
+  "format": "docx",
+  "body": "<w:p><w:pPr><w:pStyle w:val=\"Heading1\"/></w:pPr><w:r><w:t xml:space=\"preserve\">T</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">• first</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">• second</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">• third</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">Normal</w:t></w:r></w:p>",
+  "expect": {
+    "counts": {
+      "list-manual": 1
+    }
+  }
+}

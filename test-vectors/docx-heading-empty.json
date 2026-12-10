@@ -1,0 +1,10 @@
+{
+  "description": "Heading paragraph without text.",
+  "format": "docx",
+  "body": "<w:p><w:pPr><w:pStyle w:val=\"Heading1\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Title</w:t></w:r></w:p><w:p><w:pPr><w:pStyle w:val=\"Heading2\"/></w:pPr></w:p><w:p><w:r><w:t xml:space=\"preserve\">x</w:t></w:r></w:p>",
+  "expect": {
+    "counts": {
+      "heading-empty": 1
+    }
+  }
+}

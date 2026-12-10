@@ -1,0 +1,13 @@
+{
+  "description": "Light grey text (AAAAAA, 2.32:1) on the default white page.",
+  "format": "docx",
+  "body": "<w:p><w:pPr><w:pStyle w:val=\"Heading1\"/></w:pPr><w:r><w:t xml:space=\"preserve\">T</w:t></w:r></w:p><w:p><w:r><w:rPr><w:color w:val=\"AAAAAA\"/></w:rPr><w:t xml:space=\"preserve\">Pale text</w:t></w:r></w:p>",
+  "expect": {
+    "counts": {
+      "color-contrast": 1
+    },
+    "messageContains": {
+      "color-contrast": "2.32:1"
+    }
+  }
+}

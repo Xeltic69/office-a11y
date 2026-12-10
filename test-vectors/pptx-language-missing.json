@@ -1,0 +1,12 @@
+{
+  "description": "No run carries a lang attribute.",
+  "format": "pptx",
+  "slides": [
+    "<p:sp><p:nvSpPr><p:cNvPr id=\"2\" name=\"Title 1\"/><p:cNvSpPr/><p:nvPr><p:ph type=\"title\"/></p:nvPr></p:nvSpPr><p:spPr/><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr/><a:t>Hello</a:t></a:r></a:p></p:txBody></p:sp>"
+  ],
+  "expect": {
+    "counts": {
+      "document-language": 1
+    }
+  }
+}

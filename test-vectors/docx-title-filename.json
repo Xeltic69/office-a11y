@@ -1,0 +1,14 @@
+{
+  "description": "A file name used as title is reported.",
+  "format": "docx",
+  "title": "report_final_v3.docx",
+  "body": "<w:p><w:pPr><w:pStyle w:val=\"Heading1\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Heading</w:t></w:r></w:p>",
+  "expect": {
+    "counts": {
+      "document-title": 1
+    },
+    "messageContains": {
+      "document-title": "file name"
+    }
+  }
+}

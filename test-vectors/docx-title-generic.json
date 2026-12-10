@@ -1,0 +1,14 @@
+{
+  "description": "Placeholder titles such as \"Document1\" are reported as warnings.",
+  "format": "docx",
+  "title": "Document1",
+  "body": "<w:p><w:pPr><w:pStyle w:val=\"Heading1\"/></w:pPr><w:r><w:t xml:space=\"preserve\">Heading</w:t></w:r></w:p><w:p><w:r><w:t xml:space=\"preserve\">Text.</w:t></w:r></w:p>",
+  "expect": {
+    "counts": {
+      "document-title": 1
+    },
+    "severity": {
+      "document-title": "warning"
+    }
+  }
+}
