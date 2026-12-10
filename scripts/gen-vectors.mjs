@@ -94,6 +94,27 @@ add('docx-language-on-normal-style', {
   expect: expect({}),
 });
 
+add('docx-language-of-parts', {
+  description:
+    'Report a French run against the document default and ignore case-only differences and empty runs.',
+  format: 'docx',
+  body: '<w:p><w:r><w:rPr><w:lang w:val="EN-us"/></w:rPr><w:t>Same language</w:t></w:r><w:r><w:rPr><w:lang w:val="fr-FR"/></w:rPr><w:t>Bonjour tout le monde</w:t></w:r><w:r><w:rPr><w:lang w:val="fr-FR"/></w:rPr><w:t/></w:r></w:p>',
+  expect: expect(
+    { 'language-of-parts': 1 },
+    {
+      severity: { 'language-of-parts': 'review' },
+      messageContains: { 'language-of-parts': 'fr-FR' },
+    },
+  ),
+});
+
+add('docx-language-of-parts-same', {
+  description: 'A direct language matching the document default needs no review.',
+  format: 'docx',
+  body: '<w:p><w:r><w:rPr><w:lang w:val="EN-us"/></w:rPr><w:t>Same language</w:t></w:r></w:p>',
+  expect: expect({}),
+});
+
 add('docx-image-no-alt', {
   description: 'Inline picture without descr (WCAG 1.1.1).',
   format: 'docx',
@@ -481,6 +502,34 @@ add('pptx-slide-title-duplicate', {
     { 'slide-title-duplicate': 1 },
     { severity: { 'slide-title-duplicate': 'review' } },
   ),
+});
+
+add('pptx-language-of-parts', {
+  description: 'A slide run differs from the explicit presentation language.',
+  format: 'pptx',
+  presentationLanguage: 'en-US',
+  slides: [
+    okSlide +
+      sp(4, 'Example', 'Bonjour tout le monde', { x: 457200, y: 3800000 }).replace(
+        'lang="en-US"',
+        'lang="fr-FR"',
+      ),
+  ],
+  expect: expect(
+    { 'language-of-parts': 1 },
+    {
+      severity: { 'language-of-parts': 'review' },
+      messageContains: { 'language-of-parts': 'fr-FR' },
+    },
+  ),
+});
+
+add('pptx-language-of-parts-same', {
+  description: 'Slide runs use the presentation language with different capitalization.',
+  format: 'pptx',
+  presentationLanguage: 'EN-us',
+  slides: [okSlide],
+  expect: expect({}),
 });
 
 add('pptx-picture-no-alt', {

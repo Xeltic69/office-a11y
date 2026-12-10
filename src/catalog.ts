@@ -14,6 +14,7 @@ const WCAG_UNDERSTANDING: Record<string, string> = {
   '2.4.4': 'link-purpose-in-context',
   '2.4.6': 'headings-and-labels',
   '3.1.1': 'language-of-page',
+  '3.1.2': 'language-of-parts',
 };
 
 export function wcagHelpUri(sc: string): string {
@@ -70,6 +71,14 @@ export const RULES: readonly RuleInfo[] = [
     ['3.1.1'],
     'Default language is set',
     'No default proofing language can be determined (DOCX: document defaults or Normal style; PPTX: no run carries a lang attribute).',
+  ),
+  rule(
+    'language-of-parts',
+    'review',
+    BOTH,
+    ['3.1.2'],
+    'Review marked language changes',
+    'A run declares a language different from the document default. Confirm that the declared tag matches the passage.',
   ),
   rule(
     'image-alt-missing',

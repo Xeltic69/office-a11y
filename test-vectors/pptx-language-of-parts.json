@@ -1,0 +1,19 @@
+{
+  "description": "A slide run differs from the explicit presentation language.",
+  "format": "pptx",
+  "presentationLanguage": "en-US",
+  "slides": [
+    "<p:sp><p:nvSpPr><p:cNvPr id=\"2\" name=\"Title 1\"/><p:cNvSpPr/><p:nvPr><p:ph type=\"title\"/></p:nvPr></p:nvSpPr><p:spPr></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang=\"en-US\"></a:rPr><a:t>Overview</a:t></a:r></a:p></p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id=\"3\" name=\"Content\"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x=\"457200\" y=\"1600200\"/><a:ext cx=\"8229600\" cy=\"1000000\"/></a:xfrm></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang=\"en-US\"></a:rPr><a:t>Body text</a:t></a:r></a:p></p:txBody></p:sp><p:sp><p:nvSpPr><p:cNvPr id=\"4\" name=\"Example\"/><p:cNvSpPr/><p:nvPr/></p:nvSpPr><p:spPr><a:xfrm><a:off x=\"457200\" y=\"3800000\"/><a:ext cx=\"undefined\" cy=\"undefined\"/></a:xfrm></p:spPr><p:txBody><a:bodyPr/><a:lstStyle/><a:p><a:r><a:rPr lang=\"fr-FR\"></a:rPr><a:t>Bonjour tout le monde</a:t></a:r></a:p></p:txBody></p:sp>"
+  ],
+  "expect": {
+    "counts": {
+      "language-of-parts": 1
+    },
+    "severity": {
+      "language-of-parts": "review"
+    },
+    "messageContains": {
+      "language-of-parts": "fr-FR"
+    }
+  }
+}

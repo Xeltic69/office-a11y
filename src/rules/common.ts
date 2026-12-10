@@ -43,6 +43,15 @@ export function langStatus(tag: string): LangStatus {
   return BCP47_LIKE.test(t) ? 'ok' : 'invalid';
 }
 
+/** Compare usable explicit tags without treating case or padding as a language change. */
+export function isLanguageChange(tag: string | undefined, baseline: string): tag is string {
+  return (
+    tag !== undefined &&
+    langStatus(tag) === 'ok' &&
+    tag.trim().toLowerCase() !== baseline.trim().toLowerCase()
+  );
+}
+
 const FILE_EXT = /\.(png|jpe?g|gif|bmp|tiff?|svg|emf|wmf|webp|heic|ico|mp4|mov|avi|wav|mp3)$/i;
 const BARE_WORD =
   /^(image|picture|photo|photograph|graphic|figure|chart|diagram|icon|logo|screenshot|illustration|bild|grafik|foto|imagen|imagem|immagine)\s*\d*$/i;

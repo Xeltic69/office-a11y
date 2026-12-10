@@ -19,6 +19,7 @@ import {
   titleOnlyFinding,
   genericTitleReason,
   isOn,
+  isLanguageChange,
   langStatus,
   linkTextIssue,
   normalizeLinkText,
@@ -261,8 +262,7 @@ const documentTitle: DocxRule = (ctx, emit) => {
   }
 };
 
-const documentLanguage: DocxRule = (ctx, emit) => {
-  const loc = { part: 'word/styles.xml', description: 'document defaults' };
+function defaultLanguage(ctx: DocxContext): string | undefined {
   let tag = child(ctx.styles.docDefaultsRPr, 'lang')?.attrs['val'];
   if (!tag) {
     for (const s of ctx.styles.chain(ctx.styles.defaultParagraphStyle)) {
@@ -270,6 +270,12 @@ const documentLanguage: DocxRule = (ctx, emit) => {
       if (tag) break;
     }
   }
+  return tag;
+}
+
+const documentLanguage: DocxRule = (ctx, emit) => {
+  const loc = { part: 'word/styles.xml', description: 'document defaults' };
+  const tag = defaultLanguage(ctx);
   if (!tag) {
     emit(
       makeFinding(
@@ -292,6 +298,34 @@ const documentLanguage: DocxRule = (ctx, emit) => {
         { severity: 'warning' },
       ),
     );
+  }
+};
+
+const languageOfParts: DocxRule = (ctx, emit) => {
+  const baseline = defaultLanguage(ctx);
+  if (!baseline || langStatus(baseline) !== 'ok') return;
+  for (const part of ctx.parts) {
+    for (const run of findAll(part.root, 'r', { skipSubtree: SKIP_FALLBACK })) {
+      const tag = child(child(run, 'rPr'), 'lang')?.attrs['val'];
+      if (!isLanguageChange(tag, baseline)) continue;
+      const excerpt = childrenNamed(run, 't')
+        .map((text) => text.text)
+        .join('')
+        .trim();
+      if (!excerpt) continue;
+      const paragraph = ctx.paragraphNumber(run);
+      emit(
+        makeFinding(
+          'language-of-parts',
+          `This run is marked ${tag.trim()} and the document default is ${baseline.trim()}. Check that the tag matches the text.`,
+          {
+            part: part.part,
+            description: paragraph === undefined ? 'text run' : `paragraph ${paragraph}`,
+          },
+          { excerpt },
+        ),
+      );
+    }
   }
 };
 
@@ -855,6 +889,7 @@ const floatingContent: DocxRule = (ctx, emit) => {
 const RULE_RUNNERS: DocxRule[] = [
   documentTitle,
   documentLanguage,
+  languageOfParts,
   imageRules,
   headingRules,
   fakeHeading,
