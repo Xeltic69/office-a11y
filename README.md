@@ -4,10 +4,11 @@
 [![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
 ![Status: alpha](https://img.shields.io/badge/status-alpha-orange.svg)
 
-An embeddable accessibility checker for **DOCX and PPTX** files. It reads the Office Open XML
+An embeddable accessibility checker for **DOCX, PPTX and XLSX** files. It reads the Office Open XML
 package directly (no Office, no LibreOffice, no pandoc, no network) and reports problems such as
 missing alternative text, skipped heading levels, tables without header rows, empty slide titles,
-non-descriptive links and low text contrast. Every finding is mapped to the **WCAG 2.2** success
+default sheet names, negative numbers shown only in red, non-descriptive links and low text
+contrast. Every finding is mapped to the **WCAG 2.2** success
 criterion and the matching **EN 301 549 V3.2.1 clause 10** (non-web documents) requirement. It is a
 TypeScript library for Node 20+ and for the browser (files never leave the page), plus a CLI with
 text, JSON and SARIF 2.1.0 output.
@@ -18,7 +19,7 @@ text, JSON and SARIF 2.1.0 output.
 > document is accessible, and findings of severity `review` need a human decision. This is not legal
 > advice.
 
-Status: **alpha** (v0.1.0). Rules and output fields may change before 1.0.
+Status: **alpha** (v0.2.0). Rules and output fields may change before 1.0.
 
 ## Why this exists, and what exists already
 
@@ -48,7 +49,7 @@ on an uploaded file:
   (PowerPoint only).
 
 What this project adds: one dependency-light TypeScript core that runs on the server **and** in the
-browser, handles DOCX **and** PPTX, produces machine-readable output (JSON, SARIF for GitHub code
+browser, handles DOCX, PPTX **and** XLSX, produces machine-readable output (JSON, SARIF for GitHub code
 scanning and other tools) with the WCAG and EN 301 549 mapping, and ships its test vectors as data
 so ports can reuse them.
 
@@ -72,7 +73,7 @@ The browser bundle (`dist/office-a11y.browser.js`, global `OfficeA11y`) is attac
 CLI:
 
 ```sh
-npx office-a11y report.docx slides.pptx             # text report
+npx office-a11y report.docx slides.pptx budget.xlsx # text report
 npx office-a11y docs/ --format sarif -o out.sarif   # folders are searched recursively
 npx office-a11y docs/ --format json --fail-on warning
 cat upload.docx | npx office-a11y -                 # standard input
@@ -110,7 +111,7 @@ Browser (see [`examples/browser.html`](examples/browser.html)):
 </script>
 ```
 
-More in [`examples/`](examples): sample files (`report-bad.docx`, `slides-bad.pptx`, accessible
+More in [`examples/`](examples): sample files (`report-bad.docx`, `slides-bad.pptx`, `budget-bad.xlsx`, accessible
 counterparts), sample JSON/SARIF output, an upload-hook sketch for LMS or repository integrations,
 and a GitHub Actions workflow that uploads SARIF to code scanning.
 
@@ -126,20 +127,21 @@ warning heading-order      (paragraph 3) Heading level jumps from 1 to 3.  [WCAG
 ## Rules
 
 `office-a11y --list-rules` prints the catalogue. Severity: `error` = the criterion is not met as far
-as the file shows; `warning` = very likely a problem; `review` = a person must decide.
+as the file shows; `warning` = very likely a problem; `review` = a person must decide. "all" means
+DOCX, PPTX and XLSX.
 
 | Rule                                             | Applies to | Default                                                              | WCAG                                                                                                                                                            | EN 301 549                   |
 | ------------------------------------------------ | ---------- | -------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------- |
-| `document-title`                                 | both       | error                                                                | [2.4.2](https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html)                                                                                           | 10.2.4.2                     |
-| `document-language`                              | both       | error                                                                | [3.1.1](https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html)                                                                                      | 10.3.1.1                     |
-| `image-alt-missing`                              | both       | error                                                                | [1.1.1](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html)                                                                                      | 10.1.1.1                     |
-| `image-alt-quality`                              | both       | warning                                                              | 1.1.1                                                                                                                                                           | 10.1.1.1                     |
+| `document-title`                                 | all        | error                                                                | [2.4.2](https://www.w3.org/WAI/WCAG22/Understanding/page-titled.html)                                                                                           | 10.2.4.2                     |
+| `document-language`                              | DOCX, PPTX | error                                                                | [3.1.1](https://www.w3.org/WAI/WCAG22/Understanding/language-of-page.html)                                                                                      | 10.3.1.1                     |
+| `image-alt-missing`                              | all        | error                                                                | [1.1.1](https://www.w3.org/WAI/WCAG22/Understanding/non-text-content.html)                                                                                      | 10.1.1.1                     |
+| `image-alt-quality`                              | all        | warning                                                              | 1.1.1                                                                                                                                                           | 10.1.1.1                     |
 | `heading-order`, `heading-none`, `heading-empty` | DOCX       | warning (`heading-order` review when only the first heading is deep) | [1.3.1](https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships.html), [2.4.6](https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html) | 10.1.3.1, 10.2.4.6           |
 | `heading-fake`                                   | DOCX       | review                                                               | 1.3.1                                                                                                                                                           | 10.1.3.1                     |
-| `table-header`                                   | both       | error                                                                | 1.3.1                                                                                                                                                           | 10.1.3.1                     |
-| `table-merged-cells`                             | both       | warning                                                              | 1.3.1                                                                                                                                                           | 10.1.3.1                     |
-| `link-text`, `link-text-duplicate`               | both       | warning (empty link: error, raw URL: review)                         | [2.4.4](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html)                                                                               | 10.2.4.4                     |
-| `color-contrast`                                 | both       | error                                                                | [1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)                                                                                      | 10.1.4.3                     |
+| `table-header`                                   | all        | error                                                                | 1.3.1                                                                                                                                                           | 10.1.3.1                     |
+| `table-merged-cells`                             | all        | warning                                                              | 1.3.1                                                                                                                                                           | 10.1.3.1                     |
+| `link-text`, `link-text-duplicate`               | all        | warning (empty link: error, raw URL: review)                         | [2.4.4](https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context.html)                                                                               | 10.2.4.4                     |
+| `color-contrast`                                 | all        | error                                                                | [1.4.3](https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum.html)                                                                                      | 10.1.4.3                     |
 | `list-manual`                                    | DOCX       | warning                                                              | 1.3.1                                                                                                                                                           | 10.1.3.1                     |
 | `blank-paragraphs`                               | DOCX       | review                                                               | 1.3.1                                                                                                                                                           | 10.1.3.1                     |
 | `floating-content`                               | DOCX       | review                                                               | [1.3.2](https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence.html)                                                                                   | 10.1.3.2                     |
@@ -148,6 +150,8 @@ as the file shows; `warning` = very likely a problem; `review` = a person must d
 | `reading-order`                                  | PPTX       | review                                                               | 1.3.2                                                                                                                                                           | 10.1.3.2                     |
 | `media-alternatives`                             | PPTX       | review                                                               | 1.2.1, 1.2.2, 1.2.3                                                                                                                                             | 10.1.2.1, 10.1.2.2, 10.1.2.3 |
 | `auto-advance`                                   | PPTX       | warning                                                              | [2.2.1](https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable.html)                                                                                     | 10.2.2.1                     |
+| `sheet-name`                                     | XLSX       | warning                                                              | [2.4.6](https://www.w3.org/WAI/WCAG22/Understanding/headings-and-labels.html)                                                                                   | 10.2.4.6                     |
+| `color-negative-numbers`                         | XLSX       | error                                                                | [1.4.1](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html)                                                                                          | 10.1.4.1                     |
 
 ### Supported specifications and assumptions
 
@@ -162,6 +166,12 @@ as the file shows; `warning` = very likely a problem; `review` = a person must d
   [`decorative`](https://learn.microsoft.com/en-us/openspecs/office_standards/ms-odrawxml/)
   (`http://schemas.microsoft.com/office/drawing/2017/decorative`, [MS-ODRAWXML]).
 - Contrast uses the WCAG relative-luminance formula; large text is at least 18 pt, or 14 pt bold.
+- XLSX rules follow Microsoft's
+  [Accessibility best practices with Excel spreadsheets](https://support.microsoft.com/en-us/office/make-your-excel-documents-accessible-to-people-with-disabilities-6cc05fc5-1314-48b5-8eb3-683e49b3e593)
+  (alt text, table header rows, descriptive sheet names, no merged cells, contrast, link text) and
+  [WCAG 1.4.1 Use of Color](https://www.w3.org/WAI/WCAG22/Understanding/use-of-color.html) for
+  number formats such as `#,##0;[Red]#,##0` (ECMA-376 Part 1, clause 18.8 styles, `numFmt`). An Excel table
+  (`x:table`) has a header row unless `headerRowCount="0"` (clause 18.5 tables).
 - Assumptions: an unset DOCX page background is white; a table with fewer than two rows or two
   columns is a layout table and needs no header row; a document with fewer than 500 words does not
   need headings; link texts are matched against a short list of English (plus a few German, French
@@ -171,25 +181,36 @@ as the file shows; `warning` = very likely a problem; `review` = a person must d
 
 - Not checked: the _correctness_ of alternative text, reading order of DOCX floating objects,
   captions and audio description, plain language, document structure inside text boxes, PDF output,
-  XLSX and ODF, legacy binary `.doc`/`.ppt`, password-protected files (reported as unsupported).
+  ODF, legacy binary `.doc`/`.ppt`/`.xls` and binary `.xlsb`, password-protected files (reported as
+  unsupported).
 - Contrast is evaluated only for **explicit solid colours** (and theme colours with `lumMod`/`lumOff`).
   Text over pictures, gradients, theme background styles or table styles is skipped, never guessed.
   A slide with a picture or filled shape that overlaps the text box is skipped for contrast.
-  DOCX text inside text boxes without own shading is skipped. Complex fields (`HYPERLINK` field
-  codes other than `fldSimple`) are not read.
+  DOCX text inside text boxes without own shading is skipped. DOCX hidden text (`w:vanish`) is not
+  checked for contrast.
+- XLSX: only visible worksheets and chart sheets are checked (hidden sheets are skipped). Cell
+  contrast uses explicit RGB font and solid fill colours only; theme and indexed colours, pattern
+  and gradient fills, rich-text runs with their own colour, conditional formatting and cells using
+  the automatic font colour are skipped. A cell without fill is assumed to be on white. Red-only
+  negative numbers are detected from custom number formats (the built-in red formats all use
+  parentheses) and reported only when a cell actually holds a negative value. Workbook language
+  (`document-language`), comments/notes, form controls and pivot tables are not checked.
 - `reading-order`, `heading-fake`, `blank-paragraphs`, `floating-content` and `list-manual` are
   heuristics and may produce false positives; the first four are `review` items by design.
 - Language: only the document default is checked (SC 3.1.1), not language changes of passages (3.1.2).
 - Findings carry paragraph numbers, table numbers, slide numbers and shape names, not page numbers
   (Office files have no stored pagination).
 - PPTX layouts and masters are not themselves checked, only slides.
+- Alternative text is read from `descr` only. An object that has only a `title` is reported as a
+  warning (ECMA-376 defines `descr` as the alternative text; current Office versions edit only the
+  description).
 - Alpha software: rule precision was measured on a small public corpus (below), not on your documents.
 
 ## Tested against
 
-- **63 golden test vectors** (`test-vectors/*.json`, data files documented in
-  [`test-vectors/README.md`](test-vectors/README.md)) plus unit, CLI and output tests: 96 tests in
-  total. The SARIF output is validated against the official OASIS SARIF 2.1.0 JSON schema.
+- **89 golden test vectors** (`test-vectors/*.json`, data files documented in
+  [`test-vectors/README.md`](test-vectors/README.md)) plus unit, CLI and output tests: 131 tests
+  in total. The SARIF output is validated against the official OASIS SARIF 2.1.0 JSON schema.
 - **Real-world check**: `node scripts/realworld.mjs <dir>` over the public
   [Apache POI](https://github.com/apache/poi) `test-data/document` and `test-data/slideshow`
   folders (225 `.docx`/`.pptx` files; analysed read-only, nothing executed). This is a software
@@ -209,6 +230,15 @@ as the file shows; `warning` = very likely a problem; `review` = a person must d
     pictures without alternative text 217 of 217 `p:pic` elements in PPTX (83 of 84 files; the
     84th differs only because this tool also checks picture-filled shapes). This validates the
     implementation of those rules, not that the rules are the right ones.
+  - **XLSX (v0.2.0)**: the same script over Apache POI `test-data/spreadsheet` (367 `.xlsx`/`.xlsm`
+    files): 348 analysed in about 7 s, no crashes; 19 rejected with a clear error (14 fuzzer or
+    truncated ZIP archives, 3 legacy binary or encrypted files, 2 packages without an Office main
+    part or content types). Most frequent: workbook title missing (343 files), default sheet names
+    (238 files, 516 sheets), merged cells (44 files), pictures and charts without alternative text
+    (38 files, 101 objects), contrast failures (16 files, mostly pure red `#FF0000` text on white,
+    3.99:1), generated or missing table headers (3 files). No red-only negative number formats
+    occur in this corpus; that rule is covered by test vectors only. Spot checks of the contrast,
+    table and link findings looked plausible.
   - **Not measured**: false-positive rates of the heuristic rules (reading order, fake headings,
     contrast near thresholds). Spot checks of findings on the corpus looked plausible.
 
